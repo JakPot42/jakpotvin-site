@@ -7,6 +7,7 @@ published: 2026-11-27
 place: research
 summary: This note sets out a simple discipline, used throughout the Universal Inquiry research program: every main claim in a paper is listed in a table with its kind, its basis and its status, and no main claim may rest only on opinion.
 pdf: labeling-claims-by-kind-of-support.pdf
+doi: 10.5281/zenodo.24606204
 orcid: https://orcid.org/0009-0000-1700-0435
 ---
 
@@ -16,7 +17,7 @@ Philosophical and policy writing mixes measured findings, logical inferences, di
 
 **Keywords:** philosophical method; argumentation; claim labeling; evidence grading; uncertainty communication; transparency; research methods
 
-**Suggested citation:** Potvin, J. (2026). *Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing.* Method note, version 1.0, November 2026.
+**Suggested citation:** Potvin, J. (2026). *Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing.* Method note, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606204
 
 ## 1. The problem
 
@@ -109,7 +110,7 @@ Guyatt, G. H., Oxman, A. D., Vist, G. E., Kunz, R., Falck-Ytter, Y., Alonso-Coel
 
 Mastrandrea, M. D., Field, C. B., Stocker, T. F., Edenhofer, O., Ebi, K. L., Frame, D. J., Held, H., Kriegler, E., Mach, K. J., Matschoss, P. R., Plattner, G.-K., Yohe, G. W. and Zwiers, F. W. (2010). *Guidance Note for Lead Authors of the IPCC Fifth Assessment Report on Consistent Treatment of Uncertainties.* Intergovernmental Panel on Climate Change.
 
-Potvin, J. (2026). [*Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.*](/essays/offshoring-the-mind/) Version 1.0, November 2026.
+Potvin, J. (2026). [*Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.*](/essays/offshoring-the-mind/) Version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606165
 
 Raemon (2018). [Feature Idea] Epistemic Status. LessWrong, 21 August 2018.
 

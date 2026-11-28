@@ -7,6 +7,7 @@ published: 2026-11-27
 place: research
 summary: Professionals in several fields complete standardized tasks with the AI switched off, before AI adoption and at intervals of up to two years afterwards.
 pdf: measuring-cognitive-hollowing.pdf
+doi: 10.5281/zenodo.24606195
 orcid: https://orcid.org/0009-0000-1700-0435
 ---
 
@@ -16,7 +17,7 @@ Short experiments now show that AI assistance can lower people’s performance o
 
 **Keywords:** deskilling; AI assistance; unassisted performance; skill formation; field experiment; stepped-wedge design; automation; human oversight
 
-**Suggested citation:** Potvin, J. (2026). *Measuring Cognitive Hollowing: A Study Design for Unassisted Skill After AI Adoption.* Research proposal, version 1.0, November 2026.
+**Suggested citation:** Potvin, J. (2026). *Measuring Cognitive Hollowing: A Study Design for Unassisted Skill After AI Adoption.* Research proposal, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606195
 
 ## 1. Motivation
 
@@ -140,6 +141,6 @@ Kosmyna, N. et al. (2025). Your Brain on ChatGPT: Accumulation of Cognitive Debt
 
 Liu, G., Christian, B., Dumbalska, T., Bakker, M. A. and Dubey, R. (2026). AI Assistance Reduces Persistence and Hurts Independent Performance. arXiv:2604.04721.
 
-Potvin, J. (2026). [*Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.*](/essays/offshoring-the-mind/) Version 1.0, November 2026.
+Potvin, J. (2026). [*Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.*](/essays/offshoring-the-mind/) Version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606165
 
 Shen, J. H. and Tamkin, A. (2026). How AI Impacts Skill Formation. arXiv:2601.20245.

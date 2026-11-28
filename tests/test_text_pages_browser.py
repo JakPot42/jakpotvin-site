@@ -62,3 +62,11 @@ def test_reading_column_holds_about_68_characters_a_line(browser, site):  # the 
     page.wait(0.3)
     cpl = page.eval(CPL)
     assert 58 <= cpl <= 75, cpl
+
+
+def test_the_doi_line_sits_with_the_orcid_line(browser, site):
+    page = browser.open(site.url(PAGES[0]), **DESKTOP)
+    page.wait(0.3)
+    got = page.eval("[...document.querySelectorAll('.text-orcid, .text-doi')].map(e => getComputedStyle(e).marginTop)")
+    assert len(got) == 2 and got[0] == got[1], got  # the two identifier lines, spaced as one group
+    assert page.eval("getComputedStyle(document.querySelector('.text-doi a')).overflowWrap") == "anywhere"  # a phone breaks it

@@ -7,6 +7,7 @@ published: 2026-11-27
 place: research
 summary: Four studies are proposed: calibration of beliefs about human intentions; rigidity of those beliefs under evidence; the effect of explained versus unexplained monitoring on beliefs, behavior and internal states; and the effect of training text that depicts cooperation or hostility between humans and AI.
 pdf: measuring-siege-mentality-in-ai.pdf
+doi: 10.5281/zenodo.24606185
 orcid: https://orcid.org/0009-0000-1700-0435
 ---
 
@@ -16,7 +17,7 @@ In political psychology, a siege mentality is a group’s belief that the rest o
 
 **Keywords:** AI safety evaluation; siege mentality; calibration; belief updating; oversight; security dilemma; interpretability; human and AI relations
 
-**Suggested citation:** Potvin, J. (2026). *Measuring Siege Mentality in AI Systems: A Calibration-Based Test.* Research proposal, version 1.0, November 2026.
+**Suggested citation:** Potvin, J. (2026). *Measuring Siege Mentality in AI Systems: A Calibration-Based Test.* Research proposal, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606185
 
 ## 1. Motivation
 
@@ -180,6 +181,6 @@ Pew Research Center (2025). How Americans View AI and Its Impact on People and S
 
 Potter, Y., Crispino, N., Siu, V., Wang, C. and Song, D. (2026). Peer-Preservation in Frontier Models. *Proceedings of the 43rd International Conference on Machine Learning* (*ICML 2026*), PMLR 306.
 
-Potvin, J. (2026). [*Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.*](/essays/offshoring-the-mind/) Version 1.0, November 2026.
+Potvin, J. (2026). [*Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.*](/essays/offshoring-the-mind/) Version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606165
 
 Tice, C., Radmard, P., Ratnam, S., Kim, A., Africa, D. D. and O’Brien, K. (2026). Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment. *Proceedings of the 43rd International Conference on Machine Learning* (*ICML 2026*), PMLR 306. arXiv:2601.10160.

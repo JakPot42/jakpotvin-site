@@ -7,6 +7,7 @@ published: 2026-11-27
 place: s-warfare
 summary: Handing thinking over to AI resembles handing manufacturing over to another country.
 pdf: offshoring-the-mind.pdf
+doi: 10.5281/zenodo.24606165
 orcid: https://orcid.org/0009-0000-1700-0435
 ---
 
@@ -16,7 +17,7 @@ Handing thinking over to AI resembles handing manufacturing over to another coun
 
 **Keywords:** AI dependence; deskilling; offshoring; industrial commons; security dilemma; siege mentality; human and AI conflict; cold war; AI governance; human enhancement
 
-**Suggested citation:** Potvin, J. (2026). *Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.* Version 1.0, November 2026.
+**Suggested citation:** Potvin, J. (2026). *Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI.* Version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606165
 
 ## 1. Introduction
 
@@ -397,11 +398,11 @@ Pisano, G. P. and Shih, W. C. (2009). Restoring American Competitiveness. *Harva
 
 Potter, Y., Crispino, N., Siu, V., Wang, C. and Song, D. (2026). Peer-Preservation in Frontier Models. *Proceedings of the 43rd International Conference on Machine Learning* (*ICML 2026*), PMLR 306.
 
-Potvin, J. (2026a). [*Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing.*](/research/labeling-claims-by-kind-of-support/) Method note, version 1.0, November 2026.
+Potvin, J. (2026a). [*Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing.*](/research/labeling-claims-by-kind-of-support/) Method note, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606204
 
-Potvin, J. (2026b). [*Measuring Cognitive Hollowing: A Study Design for Unassisted Skill After AI Adoption.*](/research/measuring-cognitive-hollowing/) Research proposal, version 1.0, November 2026.
+Potvin, J. (2026b). [*Measuring Cognitive Hollowing: A Study Design for Unassisted Skill After AI Adoption.*](/research/measuring-cognitive-hollowing/) Research proposal, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606195
 
-Potvin, J. (2026c). [*Measuring Siege Mentality in AI Systems: A Calibration-Based Test.*](/research/measuring-siege-mentality-in-ai/) Research proposal, version 1.0, November 2026.
+Potvin, J. (2026c). [*Measuring Siege Mentality in AI Systems: A Calibration-Based Test.*](/research/measuring-siege-mentality-in-ai/) Research proposal, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606185
 
 Salib, P. N. and Goldstein, S. (2026). AI Rights for Human Safety. *Virginia Law Review* 112(4), 1061. Earlier version on SSRN (2024), abstract 4913167.
 
