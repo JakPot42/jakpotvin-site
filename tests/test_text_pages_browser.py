@@ -1,11 +1,15 @@
 """The essay and paper pages in a real browser (headless Edge): they fit a small phone, a wide table scrolls inside its own
 box, and they read without JavaScript."""
+import pathlib
+
 import pytest
 
 from tools.browser import DESKTOP
 
-PAGES = ["essays/offshoring-the-mind/index.html", "research/measuring-cognitive-hollowing/index.html",
-         "research/measuring-siege-mentality-in-ai/index.html", "research/labeling-claims-by-kind-of-support/index.html"]
+TEXTS = pathlib.Path(__file__).resolve().parent.parent / "texts"
+ESSAY = "essays/offshoring-the-mind/index.html"  # the essay with five tables, one wider than a small phone
+PAGES = [("research" if "\nplace: research\n" in src.read_text(encoding="utf-8") else "essays") + f"/{src.stem}/index.html"
+         for src in sorted(TEXTS.glob("*.md"))]  # every text's page
 SMALL = dict(width=320, height=640, mobile=True)
 
 
@@ -25,7 +29,7 @@ def test_text_pages_fit_a_small_phone(browser, site, path):  # Review Focus 1: l
 
 
 def test_wide_tables_scroll_in_their_own_box(browser, site):  # Review Focus 2
-    page = browser.open(site.url(PAGES[0]), **SMALL)
+    page = browser.open(site.url(ESSAY), **SMALL)
     page.wait(0.3)
     boxes = page.eval("[...document.querySelectorAll('.table')].map(b => [b.getAttribute('role'), b.getAttribute('tabindex'),"
                       " b.getAttribute('aria-label'), getComputedStyle(b).overflowX, b.getBoundingClientRect().right,"
@@ -38,14 +42,14 @@ def test_wide_tables_scroll_in_their_own_box(browser, site):  # Review Focus 2
 
 
 def test_text_pages_read_without_javascript(browser, site):
-    page = browser.open(site.url(PAGES[0]), **DESKTOP, javascript=False)
+    page = browser.open(site.url(ESSAY), **DESKTOP, javascript=False)
     page.wait(0.3)
     assert page.eval("document.querySelector('article.text h1').getBoundingClientRect().height") > 0
     assert page.eval("document.querySelector('.table table').getBoundingClientRect().height") > 0
 
 
 def test_tables_are_set_apart_from_the_prose(browser, site):
-    page = browser.open(site.url(PAGES[0]), **DESKTOP)
+    page = browser.open(site.url(ESSAY), **DESKTOP)
     page.wait(0.3)
     cell = "getComputedStyle(document.querySelector('.table td'))"
     assert "Plex" in page.eval(f"{cell}.fontFamily")  # small sans in the cells, as in the site's captions and lists
@@ -58,14 +62,14 @@ CPL = """(() => { const p = [...document.querySelectorAll('.text-body p')].find(
 
 
 def test_reading_column_holds_about_68_characters_a_line(browser, site):  # the plan's measure, for comfortable reading
-    page = browser.open(site.url(PAGES[0]), **DESKTOP)
+    page = browser.open(site.url(ESSAY), **DESKTOP)
     page.wait(0.3)
     cpl = page.eval(CPL)
     assert 58 <= cpl <= 75, cpl
 
 
 def test_the_doi_line_sits_with_the_orcid_line(browser, site):
-    page = browser.open(site.url(PAGES[0]), **DESKTOP)
+    page = browser.open(site.url(ESSAY), **DESKTOP)
     page.wait(0.3)
     got = page.eval("[...document.querySelectorAll('.text-orcid, .text-doi')].map(e => getComputedStyle(e).marginTop)")
     assert len(got) == 2 and got[0] == got[1], got  # the two identifier lines, spaced as one group

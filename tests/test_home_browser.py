@@ -447,7 +447,7 @@ def test_pause_button_is_a_named_button_clear_of_the_words(browser, site, w, h, 
                      " && b.getAttribute('aria-label') === 'Pause the paintings' && !b.closest('[aria-hidden]'))")
     assert page.eval("(b => { b.focus(); return document.activeElement === b; })(document.querySelector('#s-politics .pause'))")
     assert page.eval("document.querySelector('.room .caption').getAttribute('aria-live')") is None  # changes are not announced
-    for rid in ("s-politics", "s-warfare", "s-tech"):  # the war room carries an essay list too
+    for rid in ("s-politics", "s-tech", *page.eval(LISTED)):  # and every room that carries a list of essays
         room_on_screen(page, rid)
         b = rect(page, f"#{rid} .pause")
         assert b["top"] >= 0 and b["bottom"] <= h and b["left"] >= 0 and b["right"] <= w, (rid, b)
@@ -472,7 +472,7 @@ def test_resize_mid_room_keeps_one_right_painting(browser, site):  # a phone tur
 @pytest.mark.parametrize("w, h, mobile", [(1440, 900, False), (412, 915, True), (915, 412, True), (1280, 600, False), (800, 600, False)])
 def test_room_words_never_overlap_the_caption(browser, site, w, h, mobile):  # Review Focus 4
     page = open_home(browser, site, dict(width=w, height=h, mobile=mobile))
-    for rid in ("s-politics", "s-warfare", "s-tech"):  # the war room carries an essay list too
+    for rid in ("s-politics", "s-tech", *page.eval(LISTED)):  # and every room that carries a list of essays
         room_on_screen(page, rid)
         assert rect(page, f"#{rid} .room-text")["bottom"] <= rect(page, f"#{rid} .caption")["top"], rid
         assert rect(page, f"#{rid} .room-text h2")["top"] >= 0, rid
@@ -575,6 +575,7 @@ def test_writing_follows_the_first_screen(browser, site, cfg):
 HERO_TEXT = [".intro h1", ".intro .lede", ".intro .note", ".hero .caption .yr", ".hero .caption .what", ".hero .caption .credit"]
 ROOM_TEXT = [".room-text h2", ".room-soon", ".room-essays a", ".room-essays .d", ".room-essays .when",
              ".caption .yr", ".caption .what", ".caption .credit"]  # a room says Coming soon, or lists its essays
+LISTED = "[...document.querySelectorAll('.room')].filter(r => r.querySelector('.room-essays')).map(r => r.id)"
 NO_FADE = "document.head.insertAdjacentHTML('beforeend', '<style>.slide { transition: none !important; }</style>'); 1"
 LOADED = "(a => a.complete && a.naturalWidth ? 1 : new Promise(f => { a.onload = () => f(1); setTimeout(() => f(0), 5000); }))(document.querySelector('#%s .slide.on .art'))"
 
@@ -601,9 +602,10 @@ def test_room_text_is_readable_over_every_painting(browser, site, cfg):
     page.eval(NO_FADE)
     room_on_screen(page, "s-philosophy")
     page.click("#s-philosophy .pause")  # every room holds still while it is measured
-    low, essays = [], 0
+    low, essays, expected = [], 0, 0
     for rid in page.eval("[...document.querySelectorAll('.room')].map(r => r.id)"):
         n = page.eval(f"document.querySelectorAll('#{rid} .slide').length")
+        expected += 3 * n * page.eval(f"document.querySelectorAll('#{rid} .room-essays').length")
         present = page.eval(f"{json.dumps(ROOM_TEXT)}.filter(s => document.querySelector('#{rid} ' + s)).length")
         for k in range(n):
             set_painting(page, rid, k)
@@ -612,7 +614,8 @@ def test_room_text_is_readable_over_every_painting(browser, site, cfg):
             assert len(got) == present + (n > 1), (rid, k, got)  # a room of one painting has no pause button
             essays += sum(1 for s in got if ".room-essays" in s)
             low += [(rid, k, s, round(v, 2)) for s, v in got.items() if v < (3 if s.endswith(".pause span") else 4.5)]
-    assert essays == 3 * 3  # the war room's essay list, measured over each of its three paintings
+    assert expected >= 4 * 3 * 3  # the war, philosophy, future and psychology rooms list texts
+    assert essays == expected  # each list's three kinds of text, measured over each of its room's paintings
     assert low == []  # text 4.5 to 1, the pause icon 3 to 1
 
 
