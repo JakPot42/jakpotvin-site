@@ -1,0 +1,9 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Words split at the end of a line or a page, which pdftotext leaves split:
+Psycholog- ical=Psychological
+Cog- nitive=Cognitive
+# A real hyphen that falls at the end of a line, which pdftotext joins up:
+LongTerm=Long-Term
+# An address the PDF breaks at the end of a line:
+https://doi.org/10.1016/ S0022-5371(66)80048-8=https://doi.org/10.1016/S0022-5371(66)80048-8

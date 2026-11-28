@@ -556,6 +556,10 @@ TEXT_PAGES = {  # address folder: (title, kind line, summary)
         "After Necessity: Gradient Foreclosure, Significance Scarcity and the Failure Modes of Abundance",
         "Version 1.0, November 2026",
         "Automation and guaranteed access to material goods may remove one of the oldest organizers of human life: necessity."),
+    "essays/what-is-memory-for": (
+        "What Is Memory For? Memory, Forgetting and Learning",
+        "Version 1.0, November 2026",
+        "Memory turns out to be less about keeping the past than about using it well."),
 }
 
 
