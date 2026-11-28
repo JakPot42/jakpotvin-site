@@ -1,6 +1,7 @@
 """Essays and papers: a source file in texts/ is a header block, then the text in a small Markdown subset.
 
-Header, between two lines of ---:  key: value, one per line, every key in KEYS.
+Header, between two lines of ---:  key: value, one per line, every key in KEYS; doi (the bare DOI, as 10.5281/zenodo.N)
+and also (one more room to list the text in) may be added.
 Text, in blocks separated by a blank line:
   ## Heading            a section heading (h2);  ### Heading  a subsection heading (h3)
   - item                a bulleted list, one item per line
@@ -15,6 +16,7 @@ import html
 import re
 
 KEYS = ("title", "short", "kind", "date", "published", "place", "summary", "pdf", "orcid")
+OPTIONAL = ("doi", "also")
 
 
 class TextError(ValueError):
@@ -93,8 +95,8 @@ def parse(source):
     meta = {}
     for n in range(1, end):
         k, sep, v = lines[n].partition(": ")
-        if not sep or k not in KEYS or k in meta or not v.strip():
-            raise TextError(f"line {n + 1}: a header line is 'key: value', one of {', '.join(KEYS)}, each once")
+        if not sep or k not in KEYS + OPTIONAL or k in meta or not v.strip():
+            raise TextError(f"line {n + 1}: a header line is 'key: value', one of {', '.join(KEYS + OPTIONAL)}, each once")
         meta[k] = v.strip()
     missing = [k for k in KEYS if k not in meta]
     if missing:

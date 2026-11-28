@@ -50,6 +50,9 @@ for _src in sorted(TEXTS_DIR.glob("*.md")):
     if _meta["place"] != "research" and _meta["place"] not in dict(SUBJECTS):
         print(f"{_src.name}: place is research or a room: {', '.join(a for a, _ in SUBJECTS)}", file=sys.stderr)
         sys.exit(2)
+    if "also" in _meta and _meta["also"] not in dict(SUBJECTS):
+        print(f"{_src.name}: also names one more room to list it in: {', '.join(a for a, _ in SUBJECTS)}", file=sys.stderr)
+        sys.exit(2)
     if not (TEXTS_DIR / _meta["pdf"]).is_file():
         print(f"{_src.name}: its PDF, {_meta['pdf']}, is not beside it in {TEXTS_DIR.name}/", file=sys.stderr)
         sys.exit(2)
@@ -60,13 +63,18 @@ TEXTS.sort(key=lambda t: t["slug"])
 TEXTS.sort(key=lambda t: t["meta"]["kind"].startswith("Method note"))
 TEXTS.sort(key=lambda t: t["meta"]["published"], reverse=True)
 # a research text heads the Papers list (its title links to its page, then the PDF); an essay is listed in its room
+def doi_url(meta):
+    return f"https://doi.org/{meta['doi']}" if "doi" in meta else None
+
+
 PAPERS = [{"title": f"[{t['meta']['title']}](research/{t['slug']}/)", "status": t["meta"]["kind"], "summary": t["meta"]["summary"],
-           "links": [f"PDF: [{t['meta']['pdf']}](research/{t['slug']}/{t['meta']['pdf']})"]}
+           "links": [f"PDF: [{t['meta']['pdf']}](research/{t['slug']}/{t['meta']['pdf']})"]
+                    + ([f"DOI: [{doi_url(t['meta'])}]({doi_url(t['meta'])})"] if "doi" in t["meta"] else [])}
           for t in TEXTS if t["folder"] == "research"] + PAPERS
-ESSAYS = {}
+ESSAYS = {}  # room anchor: the texts listed in that room (an essay in its own room; any text in its also room)
 for _t in TEXTS:
-    if _t["folder"] == "essays":
-        ESSAYS.setdefault(_t["meta"]["place"], []).append(_t)
+    for _room in ([_t["meta"]["place"]] if _t["folder"] == "essays" else []) + ([_t["meta"]["also"]] if "also" in _t["meta"] else []):
+        ESSAYS.setdefault(_room, []).append(_t)
 
 
 SITE_URL = "https://jakpotvin.com/"  # the live address; canonical links, the sitemap and link previews use it
@@ -321,7 +329,7 @@ BANNER_SLIDES = "".join(slide(p, on=(k == 0), eager=(k == 0)) for k, p in enumer
 def essay_list(items):
     """A room's essays, under its title: each one's short title (a link to its page), its first sentence and its date."""
     return ('<ul class="room-essays">' + "".join(
-        f'<li><a href="essays/{t["slug"]}/">{html.escape(t["meta"]["short"], quote=False)}</a>'
+        f'<li><a href="{t["folder"]}/{t["slug"]}/">{html.escape(t["meta"]["short"], quote=False)}</a>'
         f'<span class="d">{html.escape(t["meta"]["summary"], quote=False)}</span>'
         f'<span class="when">{html.escape(t["meta"]["date"], quote=False)}</span></li>' for t in items) + "</ul>")
 
@@ -652,13 +660,16 @@ for _t in TEXTS:
     _place = ('<a href="../../index.html#research">Research</a>' if _folder == "research"
               else f'<a href="../../index.html#{_m["place"]}">{html.escape(dict(SUBJECTS)[_m["place"]], quote=False)}</a>')
     _kb = round((TEXTS_DIR / _m["pdf"]).stat().st_size / 1024)
+    _doi = doi_url(_m)
+    _doi_line = (f'<p class="text-doi small">DOI: <a href="{html.escape(_doi, quote=True)}">{html.escape(_doi, quote=False)}</a></p>\n'
+                 if _doi else "")  # the PDF prints it under the ORCID line, so the word check counts it
     # data-added marks what the site adds around Jak's words (tools/check_text.py leaves it out of the word check)
     _article = f"""<article class="text">
 <p class="text-place small" data-added>{_place}</p>
 <h1>{texts.inline(_m["title"], "../../")}</h1>
 <p class="text-by">{html.escape(NAME, quote=False)}</p>
 <p class="text-orcid small">{sitetext.inline(f"ORCID: [{_m['orcid']}]({_m['orcid']})", "../../")}</p>
-<p class="text-kind small">{html.escape(_m["kind"], quote=False)}</p>
+{_doi_line}<p class="text-kind small">{html.escape(_m["kind"], quote=False)}</p>
 <p class="text-pdf small" data-added><a href="{html.escape(_m["pdf"], quote=True)}">Download the PDF</a> ({_kb} KB)</p>
 <div class="text-body">
 {_t["body"]}
@@ -667,7 +678,12 @@ for _t in TEXTS:
 """
     _ld = ld({"@context": "https://schema.org", "@type": "ScholarlyArticle" if _folder == "research" else "Article",
               "headline": _m["title"], "author": {"@type": "Person", "name": NAME, "url": SITE_URL, "sameAs": [_m["orcid"]]},
-              "datePublished": _m["published"], "url": _url, "inLanguage": "en"})
+              "datePublished": _m["published"], "url": _url, "inLanguage": "en"} | ({"sameAs": [_doi]} if _doi else {}))
+    # Google Scholar's tags (scholar.google.com/intl/en/scholar/inclusion.html): the PDF is the site's own copy
+    _scholar = [("citation_title", _m["title"]), ("citation_author", NAME),
+                ("citation_publication_date", _m["published"].replace("-", "/")),
+                ("citation_pdf_url", f"{_url}{_m['pdf']}")] + ([("citation_doi", _m["doi"])] if _doi else [])
+    _ld = "".join(f'<meta name="{k}" content="{html.escape(v, quote=True)}">\n' for k, v in _scholar) + _ld
     _html = page(f"{_m['short']} | {NAME}", "../../", "research" if _folder == "research" else "writing", _article,
                  url=_url, head=_ld, description=_m["summary"], og_type="article")
     (OUT / _folder / _slug).mkdir(parents=True, exist_ok=True)

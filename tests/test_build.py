@@ -664,3 +664,53 @@ def test_a_broken_source_stops_the_build_and_names_its_file_and_line(tmp_path): 
         assert r.stderr.startswith(f"labeling-claims-by-kind-of-support.md: line {text.count(chr(10)) + 2}:"), r.stderr
     finally:
         assert run_build().returncode == 0
+
+
+# ---------------------------------------------------------------- DOIs and Google Scholar's tags (28 November 2026)
+
+def _texts_with(tmp_path, slug, extra):
+    """A copy of texts/ in which one source's header gains the lines in extra."""
+    d = tmp_path / "texts"
+    shutil.copytree(ROOT / "texts", d)
+    src = d / f"{slug}.md"
+    src.write_text(src.read_text(encoding="utf-8").replace("\norcid:", f"\n{extra}\norcid:", 1), encoding="utf-8")
+    return d
+
+
+def test_a_text_with_a_doi_shows_it_and_tells_google_scholar(tmp_path):
+    slug, doi = "labeling-claims-by-kind-of-support", "10.5281/zenodo.24606204"
+    try:
+        assert run_build(None, _texts_with(tmp_path, slug, f"doi: {doi}\nalso: s-philosophy")).returncode == 0
+        t = (SITE / "research" / slug / "index.html").read_text(encoding="utf-8")
+        link = f'<a href="https://doi.org/{doi}">https://doi.org/{doi}</a>'
+        assert f'<p class="text-doi small">DOI: {link}</p>' in t  # as the PDF prints it, under the ORCID line
+        assert t.index('class="text-orcid') < t.index('class="text-doi') < t.index('class="text-kind')
+        head = t[:t.index("</head>")]
+        assert meta(head, "name", "citation_title") == "Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing"
+        assert meta(head, "name", "citation_author") == "Jak Potvin"
+        assert meta(head, "name", "citation_publication_date") == "2026/11/27"
+        assert meta(head, "name", "citation_pdf_url") == f"https://jakpotvin.com/research/{slug}/{slug}.pdf"
+        assert meta(head, "name", "citation_doi") == doi
+        assert f'"sameAs":["https://doi.org/{doi}"]' in head  # the article is the DOI's work
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        p = home.index('<section class="research-papers"')
+        assert f"DOI: {link}" in home[p:home.index("</section>", p)]  # the Papers list links the DOI beside the PDF
+        r = home.index('id="s-philosophy"')
+        room = home[r:home.index("</section>", r)]
+        assert f'<a href="research/{slug}/">Labeling Claims by Kind of Support</a>' in room  # listed in a second place
+        assert "Coming soon" not in room
+        # a text with no DOI yet: no DOI line or tag, the other Scholar tags all the same
+        t = (SITE / "essays" / "offshoring-the-mind" / "index.html").read_text(encoding="utf-8")
+        head = t[:t.index("</head>")]
+        assert "text-doi" not in t and "citation_doi" not in head
+        assert meta(head, "name", "citation_pdf_url") == "https://jakpotvin.com/essays/offshoring-the-mind/offshoring-the-mind.pdf"
+    finally:
+        assert run_build().returncode == 0
+
+
+def test_also_must_name_a_room(tmp_path):
+    try:
+        r = run_build(None, _texts_with(tmp_path, "labeling-claims-by-kind-of-support", "also: s-nowhere"))
+        assert r.returncode == 2 and r.stderr.startswith("labeling-claims-by-kind-of-support.md: also"), r.stderr
+    finally:
+        assert run_build().returncode == 0

@@ -68,3 +68,12 @@ def test_slips_stop_the_build(source, line):
     with pytest.raises(TextError) as e:
         parse(source)
     assert str(e.value).startswith(f"line {line}:"), str(e.value)
+
+
+def test_doi_and_also_are_optional_header_keys():
+    meta, _ = parse(HEAD.replace("orcid:", "doi: 10.5281/zenodo.24606165\nalso: s-philosophy\norcid:", 1) + "x\n")
+    assert meta["doi"] == "10.5281/zenodo.24606165" and meta["also"] == "s-philosophy"
+    meta, _ = parse(HEAD + "x\n")
+    assert "doi" not in meta and "also" not in meta  # a text not yet given a DOI still builds
+    with pytest.raises(TextError, match="line 4"):
+        parse(HEAD.replace("short:", "doi: 10.1/a\ndoi: 10.1/b\nshort:", 1) + "x\n")  # each key once: the second doi
