@@ -56,6 +56,14 @@ for _src in sorted(TEXTS_DIR.glob("*.md")):
     if not (TEXTS_DIR / _meta["pdf"]).is_file():
         print(f"{_src.name}: its PDF, {_meta['pdf']}, is not beside it in {TEXTS_DIR.name}/", file=sys.stderr)
         sys.exit(2)
+    for _fig in re.findall(r'<img src="([^"]+)"', _body):  # a figure's picture sits beside the source
+        if not (TEXTS_DIR / _fig).is_file():
+            print(f"{_src.name}: its figure, {_fig}, is not beside it in {TEXTS_DIR.name}/", file=sys.stderr)
+            sys.exit(2)
+        from PIL import Image  # noqa: E402 (Pillow, as for the plates below)
+        with Image.open(TEXTS_DIR / _fig) as _im:  # its size, so the page does not jump as it loads
+            _body = re.sub(f'(<img src="{re.escape(_fig)}" alt="[^"]*")>',
+                           f'\\1 width="{_im.width}" height="{_im.height}" loading="lazy">', _body, count=1)
     TEXTS.append({"slug": _src.stem, "meta": _meta, "body": _body,
                   "folder": "research" if _meta["place"] == "research" else "essays"})
 # newest first; on the same day, research proposals and other papers before method notes; then by name
@@ -689,6 +697,8 @@ for _t in TEXTS:
     (OUT / _folder / _slug).mkdir(parents=True, exist_ok=True)
     (OUT / _folder / _slug / "index.html").write_text(_html, encoding="utf-8", newline="\n")
     shutil.copyfile(TEXTS_DIR / _m["pdf"], OUT / _folder / _slug / _m["pdf"])
+    for _fig in re.findall(r'<img src="([^"]+)"', _t["body"]):
+        shutil.copyfile(TEXTS_DIR / _fig, OUT / _folder / _slug / _fig)
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
 ADDRESSES = ([SITE_URL, SITE_URL + "atoms/", SITE_URL + "atoms/calculator/", SITE_URL + "plates.html"]
              + [f"{SITE_URL}{t['folder']}/{t['slug']}/" for t in TEXTS])

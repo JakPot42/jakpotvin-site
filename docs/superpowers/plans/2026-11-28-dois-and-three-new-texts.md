@@ -49,10 +49,17 @@ writes the DOI line, the head tags and the list links; tools/check_text.py prove
   suggested citation and the references; siege .allow loses the two hyphen pairs that no longer occur.
 - Test: tests/test_check_text.py's per-text word check passes for all four.
 
-## Tasks 4 to 6: Universal Inquiry, After Necessity, What Is Memory For?
+## Task 4: Universal Inquiry
 
-- Each: read the whole PDF (text and page images, for emphasis and tables), write texts/<slug>.md, copy the PDF
-  beside it, add a .allow only for differences pdftotext makes, and pass the word check with --order.
+- Read the whole PDF (text and page images, for emphasis and tables), write texts/universal-inquiry.md (place research, also s-philosophy), copy the PDF beside it as universal-inquiry.pdf, add a .allow only for differences pdftotext makes, and pass the word check with --order (tests/test_check_text.py picks the new source up by itself).
+
+## Task 5: After Necessity
+
+- Read the whole PDF (text and page images, for emphasis and tables), write texts/after-necessity.md (place s-future), copy the PDF beside it as after-necessity.pdf, add a .allow only for differences pdftotext makes, and pass the word check with --order (tests/test_check_text.py picks the new source up by itself).
+
+## Task 6: What Is Memory For?
+
+- Read the whole PDF (text and page images, for emphasis and tables), write texts/what-is-memory-for.md (place s-psychology), copy the PDF beside it as what-is-memory-for.pdf, add a .allow only for differences pdftotext makes, and pass the word check with --order (tests/test_check_text.py picks the new source up by itself).
 
 ## Task 7: tests, README, checks
 

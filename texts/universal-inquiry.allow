@@ -1,0 +1,25 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# The formulas: pdftotext spaces out the math letters (after NFKC, the script and italic letters read as plain ones):
+T , S, N , G}=T, S, N, G}
+P , X, C, L, U ⟩=P, X, C, L, U⟩
+N (W )=N(W)
+⟨CN , ⪰N ⟩,=⟨CN, ⪰N⟩,
+Max⪰N (CN ),=Max⪰N(CN),
+from UN .=from UN.
+W →R→A→N →P →D→X=W → R → A → N → P → D → X
+Bf , Bg=Bf, Bg
+# Words split at the end of a page or inside a list item, which pdftotext leaves split:
+ev- idence=evidence
+Ker- nel’s=Kernel’s
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+KT05=KT-05
+relevantdifferences=relevant-differences
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10.1007/s10539-0209734-7=https://doi.org/10.1007/s10539-020-9734-7
+https://doi.org/10.1086/33 9673=https://doi.org/10.1086/339673
+https: //doi.org/10.48550/arXiv.1805.00899=https://doi.org/10.48550/arXiv.1805.00899
+https: //doi.org/10.1007/s10462-018-9646-y=https://doi.org/10.1007/s10462-018-9646-y
+https://doi.or g/10.2307/2171939=https://doi.org/10.2307/2171939
+# Figure 1 sits in the middle of this paragraph in the PDF (the page breaks around it); on the page it follows it:
+order: C, cognitive expansion.

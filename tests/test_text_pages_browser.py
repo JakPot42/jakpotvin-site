@@ -70,3 +70,29 @@ def test_the_doi_line_sits_with_the_orcid_line(browser, site):
     got = page.eval("[...document.querySelectorAll('.text-orcid, .text-doi')].map(e => getComputedStyle(e).marginTop)")
     assert len(got) == 2 and got[0] == got[1], got  # the two identifier lines, spaced as one group
     assert page.eval("getComputedStyle(document.querySelector('.text-doi a')).overflowWrap") == "anywhere"  # a phone breaks it
+
+
+def test_a_figure_fits_the_column_and_a_small_phone(browser, site):
+    for size in (DESKTOP, SMALL):
+        page = browser.open(site.url("research/universal-inquiry/index.html"), **size)
+        page.wait(0.3)
+        page.eval("document.querySelector('.text-body figure img').scrollIntoView()")
+        page.wait(0.5)  # it loads lazily
+        img = page.eval("(() => { const i = document.querySelector('.text-body figure img'); const r = i.getBoundingClientRect();"
+                        " const col = document.querySelector('.text-body').getBoundingClientRect();"
+                        " return [i.complete && i.naturalWidth > 0, r.left >= col.left - 0.5, r.right <= col.right + 0.5,"
+                        " Math.abs(r.width / r.height - i.naturalWidth / i.naturalHeight) < 0.02]; })()")
+        assert img == [True, True, True, True], (size, img)  # loaded, inside the column, not stretched
+        assert "Plex" in page.eval("getComputedStyle(document.querySelector('.text-body figcaption')).fontFamily")
+
+
+def test_subscripts_keep_the_line_spacing(browser, site):
+    page = browser.open(site.url("research/universal-inquiry/index.html"), **DESKTOP)
+    page.wait(0.3)
+    # a paragraph with subscripts in it ("Here W is the world, C_N the candidate options, ...") keeps the prose's line
+    # spacing: its height is a whole number of the paragraph's own lines
+    ratio = page.eval("(() => { const p = [...document.querySelectorAll('.text-body p')].find(p => p.querySelector('sub')"
+                      " && p.textContent.startsWith('Here W')); return p.getBoundingClientRect().height"
+                      " / parseFloat(getComputedStyle(p).lineHeight); })()")
+    assert abs(ratio - round(ratio)) < 0.05, ratio
+

@@ -77,3 +77,19 @@ def test_doi_and_also_are_optional_header_keys():
     assert "doi" not in meta and "also" not in meta  # a text not yet given a DOI still builds
     with pytest.raises(TextError, match="line 4"):
         parse(HEAD.replace("short:", "doi: 10.1/a\ndoi: 10.1/b\nshort:", 1) + "x\n")  # each key once: the second doi
+
+
+def test_subscript_marks():
+    assert inline("C~N~ and Max~⪰N~(C~N~)", "") == "C<sub>N</sub> and Max<sub>⪰N</sub>(C<sub>N</sub>)"
+    assert inline("*A*~*s*~", "") == "<em>A</em><sub><em>s</em></sub>"
+
+
+def test_a_figure_is_a_picture_beside_the_source_with_its_caption():
+    _, body = parse(HEAD + "![A diagram of the modules](universal-inquiry-figure-1.png)\nFigure 1: The *architecture*,\nversion 0.4.\n")
+    assert body == ('<figure><a href="universal-inquiry-figure-1.png"><img src="universal-inquiry-figure-1.png" '
+                    'alt="A diagram of the modules"></a>'  # a tap opens it full size, for a phone
+                    "<figcaption>Figure 1: The <em>architecture</em>, version 0.4.</figcaption></figure>")
+    with pytest.raises(TextError, match="line 12: a figure"):
+        parse(HEAD + "![A diagram](fig.png)\n")  # the caption the PDF prints is part of the text
+    with pytest.raises(TextError, match="line 12: a figure"):
+        parse(HEAD + "![A diagram](../fig.png)\nFigure 1.\n")  # a file beside the source, nowhere else

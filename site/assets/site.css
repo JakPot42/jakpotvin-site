@@ -263,3 +263,7 @@ ol.plates-list { list-style: none; margin: 28px 0 0; padding: 0; border-top: 1px
 .text th { padding: 9px 12px 9px 0; border-bottom: 1px solid var(--ink); text-align: left; vertical-align: bottom; font-weight: 600; }
 .text td { padding: 8px 12px 8px 0; border-top: 1px solid var(--rule); vertical-align: top; }
 .text tr:first-child td { border-top: 0; }
+.text-body figure { margin: 26px 0 6px; }
+.text-body figure img { display: block; max-width: 100%; height: auto; }
+.text-body sub { line-height: 0; }  /* a subscript does not push its line apart from the next */
+.text-body figcaption { max-width: 34em; margin-top: 10px; font: 14px/1.5 var(--sans); color: var(--muted); }

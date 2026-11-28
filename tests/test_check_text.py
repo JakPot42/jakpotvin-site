@@ -67,3 +67,20 @@ def test_an_allowed_difference_can_cross_a_page_break(monkeypatch):
     monkeypatch.setattr(check_text.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": out.encode()})())
     got = check_text.pdf_words("x.pdf", "Short", "Kind", [("meth- ods", "methods")])
     assert got == ["Title", "the", "methods", "of", "x"]
+
+
+def test_a_running_header_that_gives_only_the_version_is_dropped(monkeypatch):
+    # Universal Inquiry's first page says "Framework and test plan, version 0.4, ..."; later pages' headers say
+    # "Version 0.4, ..." only
+    out = "Title\nOne.\n1\n\fPotvin, Short\nVersion 0.4, November 2026\nTwo.\n2\n\f"
+    monkeypatch.setattr(check_text.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": out.encode()})())
+    got = check_text.pdf_words("x.pdf", "Short", "Framework and test plan, version 0.4, November 2026", [])
+    assert got == ["Title", "One.", "Two."]
+
+
+def test_a_figure_caption_is_its_own_block(tmp_path):
+    got = words('<article class="text"><figure><img src="f.png" alt="x y"><figcaption>Figure 1: A.</figcaption></figure>'
+                "<p>Next.</p></article>", tmp_path)
+    assert got == ["Figure", "1:", "A.", "Next."]  # the caption counts; the alt text, not printed in the PDF, does not
+    page = tmp_path / "index.html"
+    assert check_text.blocks(page) == ["Figure 1: A.", "Next."]  # and its place in the order is checked

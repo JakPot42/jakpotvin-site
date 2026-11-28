@@ -25,7 +25,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
 import texts  # noqa: E402
 
 GIT_PDFTOTEXT = r"C:\Program Files\Git\ucrt64\bin\pdftotext.exe"
-BLOCKS = {"p", "li", "td", "th", "tr", "h1", "h2", "h3", "div", "br", "ul", "ol", "table", "section", "header"}
+BLOCKS = {"p", "li", "td", "th", "tr", "h1", "h2", "h3", "div", "br", "ul", "ol", "table", "section", "header",
+          "figure", "figcaption"}
 
 
 def pdf_words(pdf, short, kind, allow, table_heads=()):
@@ -38,7 +39,11 @@ def pdf_words(pdf, short, kind, allow, table_heads=()):
     for no, page in enumerate(raw.split("\f"), 1):
         lines = [x.strip() for x in page.split("\n") if x.strip()]
         if no > 1:
-            while lines and lines[0] in (f"Potvin, {short}", kind, f"Potvin, {short} {kind}"):
+            # the running header: the short title and the kind line, or (Universal Inquiry) only the kind's version part
+            _v = kind.lower().find("version")
+            tails = {kind} | ({kind[_v].upper() + kind[_v + 1:]} if _v >= 0 else set())
+            heads = {f"Potvin, {short}"} | tails | {f"Potvin, {short} {t}" for t in tails}
+            while lines and lines[0] in heads:
                 lines.pop(0)
         if lines and lines[-1] == str(no):
             lines.pop()
@@ -133,7 +138,7 @@ def blocks(page):
     doc = re.sub(r'<div class="table".*?</div>', " ", doc, flags=re.S)
     doc = re.sub(r"<(p|h\d|li)\b[^>]*\bdata-added\b[^>]*>.*?</\1>", " ", doc, flags=re.S)
     out = []
-    for m in re.finditer(r"<(p|h1|h2|h3|li)\b[^>]*>(.*?)</\1>", doc, flags=re.S):
+    for m in re.finditer(r"<(p|h1|h2|h3|li|figcaption)\b[^>]*>(.*?)</\1>", doc, flags=re.S):
         words = unicodedata.normalize("NFKC", html.unescape(re.sub(r"<[^>]+>", "", m.group(2)))).split()
         if words:
             out.append(" ".join(words))

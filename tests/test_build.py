@@ -547,7 +547,27 @@ TEXT_PAGES = {  # address folder: (title, kind line, summary)
         "Method note, version 1.0, November 2026",
         "This note sets out a simple discipline, used throughout the Universal Inquiry research program: every main claim in a "
         "paper is listed in a table with its kind, its basis and its status, and no main claim may rest only on opinion."),
+    "research/universal-inquiry": (
+        "Universal Inquiry: A Substrate-Neutral Architecture for Finite Inquiry",
+        "Framework and test plan, version 0.4, November 2026",
+        "Universal Inquiry is a framework for how any finite intelligence, human or artificial, enhanced or unfamiliar, can "
+        "investigate reality without assuming that its own concepts, logic or values exhaust what is real."),
 }
+
+
+def header(slug, key):
+    """One header value of texts/<slug>.md, or None."""
+    m = re.search(rf"^{key}: (.+)$", (ROOT / "texts" / f"{slug}.md").read_text(encoding="utf-8"), re.M)
+    return m and m.group(1)
+
+
+def rooms_with_texts():
+    """The rooms that list a text: an essay's own room, and any text's also room."""
+    out = set()
+    for src in (ROOT / "texts").glob("*.md"):
+        place, also = header(src.stem, "place"), header(src.stem, "also")
+        out |= {place} - {"research"} | ({also} if also else set())
+    return out
 
 
 def test_text_pages_are_written_with_their_pdfs():
@@ -570,7 +590,8 @@ def test_text_pages_tell_search_engines_what_they_are():
         assert meta(head, "name", "description") == summary, folder  # its own description, not the site's
         assert f'<link rel="canonical" href="https://jakpotvin.com/{folder}/">' in head, folder
         assert meta(head, "property", "og:type") == "article", folder
-        assert '"datePublished":"2026-11-27"' in head and f'"sameAs":["{ORCID}"]' in head, folder
+        published = header(folder.split("/")[1], "published")
+        assert f'"datePublished":"{published}"' in head and f'"sameAs":["{ORCID}"]' in head, folder
     sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     for folder in TEXT_PAGES:
         assert f"<loc>https://jakpotvin.com/{folder}/</loc>" in sm, folder
@@ -599,7 +620,7 @@ def test_the_war_room_lists_its_essay():
     assert "Handing thinking over to AI resembles handing manufacturing over to another country." in room
     assert "November 2026" in room and "Coming soon" not in room
     for anchor in ROOM_PAINTINGS:
-        if anchor != "s-warfare":
+        if anchor not in rooms_with_texts():
             r = t.index(f'id="{anchor}"')
             assert "Coming soon" in t[r:t.index("</section>", r)], anchor  # the other rooms wait
 
@@ -679,8 +700,11 @@ def _texts_with(tmp_path, slug, extra):
 
 def test_a_text_with_a_doi_shows_it_and_tells_google_scholar(tmp_path):
     slug, doi = "labeling-claims-by-kind-of-support", "10.5281/zenodo.24606204"
+    d = _texts_with(tmp_path, slug, "also: s-philosophy")
+    essay = d / "offshoring-the-mind.md"  # and one text without a DOI, as a future one may be
+    essay.write_text(essay.read_text(encoding="utf-8").replace("doi: 10.5281/zenodo.24606165\n", ""), encoding="utf-8")
     try:
-        assert run_build(None, _texts_with(tmp_path, slug, f"doi: {doi}\nalso: s-philosophy")).returncode == 0
+        assert run_build(None, d).returncode == 0
         t = (SITE / "research" / slug / "index.html").read_text(encoding="utf-8")
         link = f'<a href="https://doi.org/{doi}">https://doi.org/{doi}</a>'
         assert f'<p class="text-doi small">DOI: {link}</p>' in t  # as the PDF prints it, under the ORCID line
@@ -714,3 +738,34 @@ def test_also_must_name_a_room(tmp_path):
         assert r.returncode == 2 and r.stderr.startswith("labeling-claims-by-kind-of-support.md: also"), r.stderr
     finally:
         assert run_build().returncode == 0
+
+
+def test_a_text_s_figure_is_copied_beside_its_page_with_its_size(tmp_path):
+    from PIL import Image
+    d = _texts_with(tmp_path, "labeling-claims-by-kind-of-support", "also: s-philosophy")
+    src = d / "labeling-claims-by-kind-of-support.md"
+    src.write_text(src.read_text(encoding="utf-8") + "\n![A small test picture](test-figure.png)\nFigure 9: A test.\n",
+                   encoding="utf-8")
+    Image.new("RGB", (40, 30), "white").save(d / "test-figure.png")
+    try:
+        assert run_build(None, d).returncode == 0
+        folder = SITE / "research" / "labeling-claims-by-kind-of-support"
+        t = (folder / "index.html").read_text(encoding="utf-8")
+        assert '<img src="test-figure.png" alt="A small test picture" width="40" height="30" loading="lazy">' in t
+        assert (folder / "test-figure.png").read_bytes() == (d / "test-figure.png").read_bytes()
+        (d / "test-figure.png").unlink()
+        r = run_build(None, d)
+        assert r.returncode == 2 and r.stderr.startswith("labeling-claims-by-kind-of-support.md: its figure, test-figure.png,")
+    finally:
+        assert run_build().returncode == 0
+
+
+def test_the_philosophy_room_lists_universal_inquiry_from_research():
+    assert run_build().returncode == 0
+    t = (SITE / "index.html").read_text(encoding="utf-8")
+    r = t.index('id="s-philosophy"')
+    room = t[r:t.index("</section>", r)]
+    assert '<a href="research/universal-inquiry/">Universal Inquiry</a>' in room  # one page, listed in two places
+    p = t.index('<section class="research-papers"')
+    assert 'href="research/universal-inquiry/"' in t[p:t.index("</section>", p)]
+

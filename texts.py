@@ -7,8 +7,9 @@ Text, in blocks separated by a blank line:
   - item                a bulleted list, one item per line
   1. item               a numbered list, one item per line (it may start at any number)
   | a | b |             a table: a header row, then |---|---|, then one row per line, the same number of cells in each
+  ![alt](file.png)      a figure: a picture beside the source (alt describes it), then its caption on the next lines
   anything else         a paragraph; its lines are joined with a space
-Inside a block: **bold**, *italic*, [words](/address/) for a page of this site, [words](https://...), and a bare
+Inside a block: **bold**, *italic*, ~subscript~, [words](/address/) for a page of this site, [words](https://...), and a bare
 https://... address, which becomes a link to itself.
 Anything else (a deeper heading, a quote, an HTML tag, a code fence, an unclosed mark, a ragged table) stops the build
 with its line number, so nothing in a source is dropped without a word."""
@@ -23,7 +24,7 @@ class TextError(ValueError):
     """A problem in a source file; the message starts with 'line N:'."""
 
 
-_MARK = re.compile(r"\*\*(.+?)\*\*|\*([^*]+?)\*|\[([^\[\]]+)\]\(([^()\s]+)\)|(https?://[^\s<>]+)")
+_MARK = re.compile(r"\*\*(.+?)\*\*|\*([^*]+?)\*|~([^~\s][^~]*?)~|\[([^\[\]]+)\]\(([^()\s]+)\)|(https?://[^\s<>]+)")
 _TRAIL = ".,;:"
 
 
@@ -45,14 +46,16 @@ def inline(s, root):
         elif m.group(2) is not None:
             out.append(f"<em>{inline(m.group(2), root)}</em>")
         elif m.group(3) is not None:
-            addr = m.group(4)
+            out.append(f"<sub>{inline(m.group(3), root)}</sub>")
+        elif m.group(4) is not None:
+            addr = m.group(5)
             if addr.startswith("/"):
                 addr = root + addr[1:]
             elif not addr.startswith("https://"):
                 raise ValueError(f"a link must go to /a/page/ of this site or to https://: {addr}")
-            out.append(f'<a href="{html.escape(addr, quote=True)}">{inline(m.group(3), root)}</a>')
+            out.append(f'<a href="{html.escape(addr, quote=True)}">{inline(m.group(4), root)}</a>')
         else:
-            addr, tail = _url(m.group(5))
+            addr, tail = _url(m.group(6))
             out.append(f'<a href="{html.escape(addr, quote=True)}">{html.escape(addr, quote=False)}</a>{html.escape(tail, quote=False)}')
         pos = m.end()
     out.append(_plain(s[pos:]))
@@ -77,6 +80,7 @@ def _slug(words, taken):
 _CELLS = re.compile(r"^\|(.*)\|$")
 _RULE = re.compile(r"^\|(\s*:?-+:?\s*\|)+$")
 _OL = re.compile(r"^(\d+)\. (.*)$")
+_FIG = re.compile(r"^!\[([^\[\]]+)\]\(([a-z0-9-]+\.(?:png|jpg|webp))\)$")
 
 
 def _cells(line, n):
@@ -121,6 +125,14 @@ def parse(source):
                     raise TextError(f"line {block[1][0]}: a heading stands alone, with a blank line after it")
                 level, words = (2, first[3:]) if first.startswith("## ") else (3, first[4:])
                 out.append(f'<h{level} id="{_slug(words, ids)}">{inline(words.strip(), ROOT)}</h{level}>')
+            elif first.startswith("!["):
+                m = _FIG.match(first.strip())
+                if not m or len(block) < 2:
+                    raise TextError(f"line {first_no}: a figure is ![what it shows](name.png), a picture beside the source, "
+                                    "then its caption on the next lines")
+                caption = _inline_at(" ".join(line.strip() for _, line in block[1:]), block[1][0])
+                out.append(f'<figure><a href="{m.group(2)}"><img src="{m.group(2)}" alt="{html.escape(m.group(1), quote=True)}"></a>'
+                           f"<figcaption>{caption}</figcaption></figure>")  # a tap opens the picture full size
             elif first.startswith("#") or first.startswith(">") or first.startswith("<") or first.startswith("```"):
                 raise TextError(f"line {first_no}: this kind of block is not part of the format")
             elif first.startswith("- "):
