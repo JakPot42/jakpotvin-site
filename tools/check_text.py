@@ -58,7 +58,7 @@ def pdf_words(pdf, short, kind, allow, table_heads=()):
                     words = window + words[len(head) + 300:]
                     break
         kept.append(" ".join(words))
-    text = "\n".join(kept)
+    text = " ".join(kept)  # one space between pages, so an allowed difference can cross a page break
     for old, new in allow:
         if old not in text:
             sys.exit(f"--allow {old}={new}: the PDF never says {old!r}")

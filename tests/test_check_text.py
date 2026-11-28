@@ -59,3 +59,11 @@ def test_every_text_page_says_what_its_pdf_says(src):
                         str(page), "--order"], capture_output=True, text=True, encoding="utf-8")
     assert r.returncode == 0, r.stdout + r.stderr  # the same words, every paragraph in the PDF's order
     assert "the same words" in r.stdout
+
+
+def test_an_allowed_difference_can_cross_a_page_break(monkeypatch):
+    # pdftotext output: a word split at the foot of page 1 ("meth-") and finished on page 2 under its running header
+    out = "Title\nthe meth-\n1\n\fPotvin, Short\nods of x\n2\n\f"
+    monkeypatch.setattr(check_text.subprocess, "run", lambda *a, **k: type("R", (), {"stdout": out.encode()})())
+    got = check_text.pdf_words("x.pdf", "Short", "Kind", [("meth- ods", "methods")])
+    assert got == ["Title", "the", "methods", "of", "x"]
