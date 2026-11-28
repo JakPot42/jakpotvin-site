@@ -84,3 +84,14 @@ def test_a_figure_caption_is_its_own_block(tmp_path):
     assert got == ["Figure", "1:", "A.", "Next."]  # the caption counts; the alt text, not printed in the PDF, does not
     page = tmp_path / "index.html"
     assert check_text.blocks(page) == ["Figure 1: A.", "Next."]  # and its place in the order is checked
+
+
+@pytest.mark.skipif(not pathlib.Path(PDFTOTEXT).exists() and not shutil.which("pdftotext"), reason="pdftotext not found")
+def test_a_source_can_be_checked_before_it_is_built():  # the mode used while a text is being written
+    src = ROOT / "texts" / "what-is-memory-for.md"
+    got = check_text.page_words(src)
+    assert got[got.index("ORCID:") + 2:got.index("ORCID:") + 4] == ["DOI:", "https://doi.org/10.5281/zenodo.24636563"]
+    assert "DOI: https://doi.org/10.5281/zenodo.24636563" in check_text.blocks(src)
+    r = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools" / "check_text.py"), str(src.with_suffix(".pdf")),
+                        str(src), "--order"], capture_output=True, text=True, encoding="utf-8")
+    assert r.returncode == 0, r.stdout + r.stderr

@@ -113,12 +113,17 @@ class _Article(html.parser.HTMLParser):
             self.out.append(data)
 
 
+def _front(meta):
+    """A source's front lines as its page prints them, and its PDF too: the title, the name, ORCID, DOI and kind lines."""
+    doi = f'<p>DOI: https://doi.org/{meta["doi"]}</p>' if "doi" in meta else ""
+    return f'<h1>{meta["title"]}</h1><p>Jak Potvin</p><p>ORCID: {meta["orcid"]}</p>{doi}<p>{meta["kind"]}</p>'
+
+
 def page_words(page):
     page = pathlib.Path(page)
     if page.suffix == ".md":
         meta, body = texts.parse(page.read_text(encoding="utf-8-sig"))
-        doc = (f'<article class="text"><h1>{meta["title"]}</h1><p>Jak Potvin</p><p>ORCID: {meta["orcid"]}</p>'
-               f'<p>{meta["kind"]}</p>{body}</article>')
+        doc = f'<article class="text">{_front(meta)}{body}</article>'
     else:
         doc = page.read_text(encoding="utf-8")
     p = _Article()
@@ -131,7 +136,7 @@ def blocks(page):
     page = pathlib.Path(page)
     if page.suffix == ".md":
         meta, body = texts.parse(page.read_text(encoding="utf-8-sig"))
-        doc = f'<h1>{meta["title"]}</h1><p>Jak Potvin</p><p>ORCID: {meta["orcid"]}</p><p>{meta["kind"]}</p>{body}'
+        doc = f"{_front(meta)}{body}"
     else:
         t = page.read_text(encoding="utf-8")
         doc = t[t.index('<article class="text"'):t.index("</article>")]
