@@ -552,6 +552,10 @@ TEXT_PAGES = {  # address folder: (title, kind line, summary)
         "Framework and test plan, version 0.4, November 2026",
         "Universal Inquiry is a framework for how any finite intelligence, human or artificial, enhanced or unfamiliar, can "
         "investigate reality without assuming that its own concepts, logic or values exhaust what is real."),
+    "essays/after-necessity": (
+        "After Necessity: Gradient Foreclosure, Significance Scarcity and the Failure Modes of Abundance",
+        "Version 1.0, November 2026",
+        "Automation and guaranteed access to material goods may remove one of the oldest organizers of human life: necessity."),
 }
 
 
