@@ -397,7 +397,7 @@ def test_research_sits_between_the_rooms_and_projects():
     assert t.index('<section id="writing"') < t.index('<section class="room" id="s-future"') < r < p < t.index('<section id="projects"')
     screen = t[r:t.index("</section>", r)]
     assert '<h2 id="research-h">Research</h2>' in screen
-    assert screen.index("research-h") < screen.index(f'<a class="orcid" href="{ORCID}" rel="me">')  # ORCID right under the heading
+    assert screen.index("research-h") < screen.index(f'<a class="orcid" href="{ORCID}" rel="me">')  # ORCID under the heading (and the newest papers)
     research = t[p:t.index("</section>", p)]
     assert "<h3>Predicting the adopted organisation before simulating it (Study 2A)</h3>" in research
     assert "Preregistered November 2026 " + chr(0xB7) + " Paper in preparation" in research
@@ -890,6 +890,21 @@ def test_an_essay_in_a_full_room_links_to_the_room_s_page(tmp_path):
         assert '<a href="../../index.html#s-warfare">War, strategy and defense</a>' in war  # no page: the room itself
     finally:
         assert run_build().returncode == 0
+
+
+def test_research_lists_its_three_newest_papers_then_all_of_them_below():  # 30 Nov: no longer only the ORCID line
+    assert run_build().returncode == 0
+    t = (SITE / "index.html").read_text(encoding="utf-8")
+    r = t.index('<section class="room research-room" id="research"')
+    screen = t[r:t.index("</section>", r)]
+    papers = sorted(src.stem for src in (ROOT / "texts").glob("*.md") if header(src.stem, "place") == "research")
+    papers.sort(key=lambda s: header(s, "kind").startswith("Method note"))  # as the build orders them
+    papers.sort(key=lambda s: header(s, "published"), reverse=True)
+    assert re.findall(r'<li><a href="([^"]+)">', screen) == [f"research/{s}/" for s in papers[:3]]
+    p = t.index('<section class="research-papers"')
+    n = t[p:t.index("</section>", p)].count('<article class="paper">')  # every paper in the list below, Study 2A too
+    assert f'<a class="room-more" href="#papers-h">All {n} papers' in screen
+    assert screen.index('class="room-more"') < screen.index(f'<p class="room-line">ORCID: <a class="orcid" href="{ORCID}" rel="me">')
 
 
 def test_an_old_room_page_is_cleared():

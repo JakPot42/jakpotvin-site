@@ -358,6 +358,10 @@ def room(anchor, title, note=None, cls="room"):
             f'<span aria-hidden="true"> &rarr;</span></a>' if anchor in FULL_ROOMS else "")
     words = (essay_list(ESSAYS[anchor][:ROOM_SHOWN]) + more if anchor in ESSAYS  # a room with essays lists them in place of its note
              else f'<p class="room-soon">{one("room note: " + title) if note is None else note}</p>')
+    papers = [t for t in TEXTS if t["folder"] == "research"]
+    if anchor == "research" and papers:  # Research lists its newest papers too, then all of them in the list below it
+        words = (essay_list(papers[:ROOM_SHOWN]) + f'<a class="room-more" href="#papers-h">All {len(PAPERS)} papers'
+                 f'<span aria-hidden="true"> &darr;</span></a><p class="room-line">{note}</p>')
     slides = "".join(slide(p, on=(k == 0), fill=True) for k, p in enumerate(ps))
     cap = (f'<div class="caption"><span class="yr">{ps[0][3]}</span> <span class="what">{ps[0][4]}</span> '
            f'<span class="credit">{SHORT[ps[0][0]]}</span></div>') if ps else ""

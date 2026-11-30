@@ -478,14 +478,19 @@ def test_room_words_never_overlap_the_caption(browser, site, w, h, mobile):  # R
         assert rect(page, f"#{rid} .room-text h2")["top"] >= 0, rid
 
 
-@pytest.mark.parametrize("w, h, mobile", [(1440, 900, False), (412, 915, True), (390, 844, True), (360, 740, True),
-                                           (375, 667, True), (915, 412, True), (1280, 600, False), (800, 600, False)])
-def test_a_room_s_list_and_its_link_stay_on_the_screen(browser, site, w, h, mobile):  # 30 Nov: a full room shows three
-    page = open_home(browser, site, dict(width=w, height=h, mobile=mobile))  # and a link; the room clips what overflows
+@pytest.mark.parametrize("w, h, mobile", [(1440, 900, False), (1920, 960, False), (1536, 730, False), (1366, 650, False),
+                                           (1280, 720, False), (1280, 600, False), (800, 600, False), (412, 915, True),
+                                           (390, 844, True), (360, 740, True), (375, 667, True), (360, 640, True),
+                                           (915, 412, True)])
+def test_a_room_s_list_its_link_and_its_caption_stay_on_the_screen(browser, site, w, h, mobile):  # 30 Nov: a full room
+    page = open_home(browser, site, dict(width=w, height=h, mobile=mobile))  # shows three and a link; it clips overflow
     for rid in page.eval(LISTED):
         room_on_screen(page, rid)
         last = rect(page, f"#{rid} .room-text > :last-child")  # the link to the room's page, or the list itself
         assert rect(page, f"#{rid} .room-text h2")["top"] >= 0 and last["bottom"] <= h, (rid, last)
+        if page.eval(f"getComputedStyle(document.querySelector('#{rid} .caption')).display") != "none":
+            cap = rect(page, f"#{rid} .caption")  # the painting's year, title and credit, whole
+            assert last["bottom"] <= cap["top"] and cap["bottom"] <= h, (rid, last, cap)
 
 
 def test_room_deep_link_lands_on_its_first_painting(browser, site):  # Review Focus 5
@@ -583,7 +588,7 @@ def test_writing_follows_the_first_screen(browser, site, cfg):
 # ---------------------------------------------------------------- readable text over every painting (4.5 to 1, text hidden)
 
 HERO_TEXT = [".intro h1", ".intro .lede", ".intro .note", ".hero .caption .yr", ".hero .caption .what", ".hero .caption .credit"]
-ROOM_TEXT = [".room-text h2", ".room-soon", ".room-essays a", ".room-essays .d", ".room-essays .when",
+ROOM_TEXT = [".room-text h2", ".room-soon", ".room-essays a", ".room-essays .d", ".room-essays .when", ".room-more", ".room-line",
              ".caption .yr", ".caption .what", ".caption .credit"]  # a room says Coming soon, or lists its essays
 LISTED = "[...document.querySelectorAll('.room')].filter(r => r.querySelector('.room-essays')).map(r => r.id)"
 NO_FADE = "document.head.insertAdjacentHTML('beforeend', '<style>.slide { transition: none !important; }</style>'); 1"
