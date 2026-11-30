@@ -83,6 +83,13 @@ ESSAYS = {}  # room anchor: the texts listed in that room (an essay in its own r
 for _t in TEXTS:
     for _room in ([_t["meta"]["place"]] if _t["folder"] == "essays" else []) + ([_t["meta"]["also"]] if "also" in _t["meta"] else []):
         ESSAYS.setdefault(_room, []).append(_t)
+ROOM_SHOWN = 3  # a room on the home page lists its newest three texts; a room with more links to a page that lists all
+FULL_ROOMS = {_a for _a, _ts in ESSAYS.items() if len(_ts) > ROOM_SHOWN}
+
+
+def room_address(anchor):
+    """A full room's page, from the site's root: rooms/<its anchor without the s->/."""
+    return f"rooms/{anchor.removeprefix('s-')}/"
 
 
 SITE_URL = "https://jakpotvin.com/"  # the live address; canonical links, the sitemap and link previews use it
@@ -347,7 +354,9 @@ def room(anchor, title, note=None, cls="room"):
     the screen behind the title, one at a time, and change by themselves every 6 seconds while half the room is on
     screen (home.js, which also adds the pause button); the caption names the painting showing, starting with the first."""
     ps = [p for p in PLATES if p[6] == "#" + anchor and p[1] not in BANNER_FILES]
-    words = (essay_list(ESSAYS[anchor]) if anchor in ESSAYS  # a room with essays lists them in place of its note
+    more = (f'<a class="room-more" href="{room_address(anchor)}">All {len(ESSAYS[anchor])} in {title}'
+            f'<span aria-hidden="true"> &rarr;</span></a>' if anchor in FULL_ROOMS else "")
+    words = (essay_list(ESSAYS[anchor][:ROOM_SHOWN]) + more if anchor in ESSAYS  # a room with essays lists them in place of its note
              else f'<p class="room-soon">{one("room note: " + title) if note is None else note}</p>')
     slides = "".join(slide(p, on=(k == 0), fill=True) for k, p in enumerate(ps))
     cap = (f'<div class="caption"><span class="yr">{ps[0][3]}</span> <span class="what">{ps[0][4]}</span> '
@@ -659,14 +668,16 @@ not_found = page("Page not found | Jak Potvin", "/", "", f"""
 (OUT / "404.html").write_text(not_found, encoding="utf-8", newline="\n")
 
 # ---------------------------------------------------------------- the essay and paper pages, each with its PDF
-for _f in ("essays", "research"):  # made afresh each time: no page of a text taken out, no renamed PDF, no stray file
+for _f in ("essays", "research", "rooms"):  # made afresh each time: no page of a text taken out, no renamed PDF, no stray file
     if (OUT / _f).is_dir():
         shutil.rmtree(OUT / _f)
 for _t in TEXTS:
     _m, _slug, _folder = _t["meta"], _t["slug"], _t["folder"]
     _url = f"{SITE_URL}{_folder}/{_slug}/"
+    _back = (f"../../{room_address(_m['place'])}" if _m["place"] in FULL_ROOMS  # a full room's page lists all its texts
+             else f"../../index.html#{_m['place']}")
     _place = ('<a href="../../index.html#research">Research</a>' if _folder == "research"
-              else f'<a href="../../index.html#{_m["place"]}">{html.escape(dict(SUBJECTS)[_m["place"]], quote=False)}</a>')
+              else f'<a href="{_back}">{html.escape(dict(SUBJECTS)[_m["place"]], quote=False)}</a>')
     _kb = round((TEXTS_DIR / _m["pdf"]).stat().st_size / 1024)
     _doi = doi_url(_m)
     _doi_line = (f'<p class="text-doi small">DOI: <a href="{html.escape(_doi, quote=True)}">{html.escape(_doi, quote=False)}</a></p>\n'
@@ -699,9 +710,30 @@ for _t in TEXTS:
     shutil.copyfile(TEXTS_DIR / _m["pdf"], OUT / _folder / _slug / _m["pdf"])
     for _fig in re.findall(r'<img src="([^"]+)"', _t["body"]):
         shutil.copyfile(TEXTS_DIR / _fig, OUT / _folder / _slug / _fig)
+# ---------------------------------------------------------------- a full room's page: every text it lists, newest first
+for _a in sorted(FULL_ROOMS):
+    _title, _url = dict(SUBJECTS)[_a], SITE_URL + room_address(_a)
+    _items = "".join(f'<article class="paper">\n<h2><a href="../../{t["folder"]}/{t["slug"]}/">'
+                     f'{texts.inline(t["meta"]["title"], "../../")}</a></h2>\n'
+                     f'<p class="small">{html.escape(t["meta"]["date"], quote=False)}</p>\n'
+                     f'<p>{html.escape(t["meta"]["summary"], quote=False)}</p>\n</article>\n' for t in ESSAYS[_a])
+    _body = f"""<article class="text room-page">
+<p class="text-place small"><a href="../../index.html#{_a}">Writing</a></p>
+<h1>{_title}</h1>
+<div class="stack papers room-texts">
+{_items}</div>
+</article>
+"""
+    _ld = ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": _title, "url": _url, "inLanguage": "en",
+              "hasPart": [{"@type": "ScholarlyArticle" if t["folder"] == "research" else "Article",
+                           "headline": t["meta"]["title"], "url": f"{SITE_URL}{t['folder']}/{t['slug']}/"} for t in ESSAYS[_a]]})
+    (OUT / room_address(_a)).mkdir(parents=True, exist_ok=True)
+    (OUT / room_address(_a) / "index.html").write_text(
+        page(f"{_title} | {NAME}", "../../", "writing", _body, url=_url, head=_ld,
+             description=f"{_title}: essays and papers by {NAME}."), encoding="utf-8", newline="\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
 ADDRESSES = ([SITE_URL, SITE_URL + "atoms/", SITE_URL + "atoms/calculator/", SITE_URL + "plates.html"]
-             + [f"{SITE_URL}{t['folder']}/{t['slug']}/" for t in TEXTS])
+             + [f"{SITE_URL}{t['folder']}/{t['slug']}/" for t in TEXTS] + [SITE_URL + room_address(a) for a in sorted(FULL_ROOMS)])
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"<url><loc>{a}</loc></url>\n" for a in ADDRESSES) + "</urlset>\n", encoding="utf-8", newline="\n")
 (OUT / "CNAME").write_text("jakpotvin.com\n", newline="\n")

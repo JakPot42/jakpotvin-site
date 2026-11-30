@@ -44,7 +44,26 @@ def test_allow_file_is_read_beside_the_source(tmp_path):
     src = tmp_path / "x.md"
     (tmp_path / "x.allow").write_text("# a real hyphen pdftotext joins\nselfdetermination=self-determination\n"
                                       "order: Anthropic (2026).\n", encoding="utf-8")
-    assert check_text.read_allow(src) == ([("selfdetermination", "self-determination")], ["Anthropic (2026)."])
+    assert check_text.read_allow(src) == ([("selfdetermination", "self-determination")], ["Anthropic (2026)."], [])
+
+
+def test_an_allowed_difference_may_hold_an_equals_sign(tmp_path):  # pdftotext reads a table's "L = 0" as "L=0"
+    src = tmp_path / "x.md"
+    (tmp_path / "x.allow").write_text("# spacing pdftotext closes up\nMeasure L=0 => Measure L = 0\nKT05=KT-05\n",
+                                      encoding="utf-8")
+    assert check_text.read_allow(src) == ([("Measure L=0", "Measure L = 0"), ("KT05", "KT-05")], [], [])
+
+
+def test_a_table_that_starts_its_own_page_keeps_its_header(tmp_path):  # its header's words were all on the page before
+    src = tmp_path / "x.md"
+    (tmp_path / "x.allow").write_text("# it starts at the top of page 5\nnew table: Part Templeton et al. (2024)\n",
+                                      encoding="utf-8")
+    pairs, order, starts = check_text.read_allow(src)
+    assert (pairs, order, starts) == ([], [], ["Part Templeton et al. (2024)"])
+    body = ("<table><thead><tr><th>Part</th><th>Status</th></tr></thead><tbody></tbody></table>"
+            "<table><thead><tr><th><strong>Part</strong></th><th>Templeton et al. (2024)</th></tr></thead></table>")
+    assert check_text.repeat_heads(body) == [["Part", "Status"], ["Part", "Templeton", "et", "al.", "(2024)"]]
+    assert check_text.repeat_heads(body, starts) == [["Part", "Status"]]  # only a table that runs on can repeat
 
 
 @pytest.mark.skipif(not pathlib.Path(PDFTOTEXT).exists() and not shutil.which("pdftotext"), reason="pdftotext not found")

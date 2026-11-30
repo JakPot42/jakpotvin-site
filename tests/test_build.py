@@ -1,5 +1,6 @@
 """Build-level tests: these run build.py, which rewrites site/ (the result is deterministic)."""
 import hashlib
+import html
 import re
 import shutil
 import subprocess
@@ -339,7 +340,8 @@ def test_sitemap_robots_and_404():
     sm = (SITE / "sitemap.xml").read_text(encoding="utf-8")
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     assert locs[:len(PAGES)] == list(PAGES.values())  # the site's own pages, then each essay and paper
-    assert sorted(locs[len(PAGES):]) == sorted(f"https://jakpotvin.com/{f}/" for f in TEXT_PAGES)
+    assert sorted(locs[len(PAGES):]) == sorted([f"https://jakpotvin.com/{f}/" for f in TEXT_PAGES]  # and each full room's page
+                                              + [f"https://jakpotvin.com/rooms/{a[2:]}/" for a in full_rooms()])
     robots = (SITE / "robots.txt").read_text(encoding="utf-8")
     assert "User-agent: *" in robots and "Sitemap: https://jakpotvin.com/sitemap.xml" in robots
     nf = (SITE / "404.html").read_text(encoding="utf-8")
@@ -526,7 +528,7 @@ def test_style_and_script_addresses_change_with_their_files():
 
 # ---------------------------------------------------------------- essays and papers (27 November 2026)
 
-TEXT_PAGES = {  # address folder: (title, kind line, summary)
+KNOWN_TEXTS = {  # the first seven texts, as Jak approved them: address folder: (title, kind line, summary)
     "essays/offshoring-the-mind": (
         "Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI",
         "Version 1.0, November 2026",
@@ -576,6 +578,26 @@ def rooms_with_texts():
         place, also = header(src.stem, "place"), header(src.stem, "also")
         out |= {place} - {"research"} | ({also} if also else set())
     return out
+
+
+TEXT_PAGES = {("research" if header(src.stem, "place") == "research" else "essays") + f"/{src.stem}":
+              (header(src.stem, "title"), header(src.stem, "kind"), header(src.stem, "summary"))
+              for src in sorted((ROOT / "texts").glob("*.md"))}  # every text, from its source's header
+
+
+def test_the_first_seven_texts_keep_their_titles_kinds_and_summaries():
+    for folder, values in KNOWN_TEXTS.items():
+        assert TEXT_PAGES.get(folder) == values, folder
+
+
+def full_rooms():
+    """The rooms that list more than three texts: each has a page of its own."""
+    count = {}
+    for src in (ROOT / "texts").glob("*.md"):
+        place, also = header(src.stem, "place"), header(src.stem, "also")
+        for room in ({place} - {"research"}) | ({also} if also else set()):
+            count[room] = count.get(room, 0) + 1
+    return {room for room, n in count.items() if n > 3}
 
 
 def test_text_pages_are_written_with_their_pdfs():
@@ -777,3 +799,97 @@ def test_the_philosophy_room_lists_universal_inquiry_from_research():
     p = t.index('<section class="research-papers"')
     assert 'href="research/universal-inquiry/"' in t[p:t.index("</section>", p)]
 
+
+
+# ---------------------------------------------------------------- full rooms (30 November 2026): a room on the home page
+# lists its newest three texts; a room with more links to a page of its own that lists them all
+
+FULL = {s: "s-psychology" for s in ("labeling-claims-by-kind-of-support", "measuring-cognitive-hollowing",
+                                    "measuring-siege-mentality-in-ai")}  # with What Is Memory For?, four in Psychology
+
+
+def _six_texts(tmp_path, also):
+    """A texts folder with six of the texts; each slug in also ({slug: room}) is listed in that room as well."""
+    d = tmp_path / "texts"
+    d.mkdir()
+    for slug in ("after-necessity", "offshoring-the-mind", "what-is-memory-for", "labeling-claims-by-kind-of-support",
+                 "measuring-cognitive-hollowing", "measuring-siege-mentality-in-ai"):
+        src = (ROOT / "texts" / f"{slug}.md").read_text(encoding="utf-8")
+        if slug in also:
+            src = src.replace("\norcid:", f"\nalso: {also[slug]}\norcid:", 1)
+        (d / f"{slug}.md").write_text(src, encoding="utf-8")
+        shutil.copy(ROOT / "texts" / f"{slug}.pdf", d)
+    return d
+
+
+def room_of(t, anchor):
+    r = t.index(f'id="{anchor}"')
+    return t[r:t.index("</section>", r)]
+
+
+def test_a_full_room_lists_its_newest_three_and_links_to_its_page(tmp_path):
+    try:
+        assert run_build(None, _six_texts(tmp_path, FULL)).returncode == 0
+        t = (SITE / "index.html").read_text(encoding="utf-8")
+        room = room_of(t, "s-psychology")
+        assert re.findall(r'<li><a href="([^"]+)">', room) == [  # newest first; on the same day, by name
+            "essays/what-is-memory-for/", "research/measuring-cognitive-hollowing/", "research/measuring-siege-mentality-in-ai/"]
+        assert '<a class="room-more" href="rooms/psychology/">All 4 in Psychology' in room
+        war = room_of(t, "s-warfare")  # a room of three or fewer lists them all, with no link and no page
+        assert "offshoring-the-mind" in war and "room-more" not in war
+        assert not (SITE / "rooms" / "warfare").exists()
+    finally:
+        assert run_build().returncode == 0
+
+
+def test_a_full_room_has_a_page_that_lists_every_text_newest_first(tmp_path):
+    try:
+        assert run_build(None, _six_texts(tmp_path, FULL)).returncode == 0
+        page = SITE / "rooms" / "psychology" / "index.html"
+        t = page.read_text(encoding="utf-8")
+        body = t[t.index('<article class="text room-page">'):t.rindex("</article>")]
+        assert '<h1>Psychology</h1>' in body
+        assert '<a href="../../index.html#s-psychology">Writing</a>' in body  # back to the room on the home page
+        assert re.findall(r'<h2><a href="([^"]+)">', body) == [
+            "../../essays/what-is-memory-for/", "../../research/measuring-cognitive-hollowing/",
+            "../../research/measuring-siege-mentality-in-ai/", "../../research/labeling-claims-by-kind-of-support/"]
+        for slug in ("what-is-memory-for", "labeling-claims-by-kind-of-support"):  # each with its title, sentence and date
+            for key in ("title", "summary"):
+                assert html.escape(header(slug, key), quote=False) in body, (slug, key)
+        assert body.count("November 2026") == 4
+        head = t[:t.index("</head>")]
+        assert '<link rel="canonical" href="https://jakpotvin.com/rooms/psychology/">' in head
+        assert "<title>Psychology | Jak Potvin</title>" in head
+        assert meta(head, "name", "description") == "Psychology: essays and papers by Jak Potvin."
+        for ref in re.findall(r'(?:href|src)="([^"]+)"', t):  # every link on it resolves
+            if ref.startswith(("https://", "http://", "mailto:", "#")):
+                continue
+            path = ref.split("#")[0].split("?")[0]
+            target = page.parent / path
+            assert (target / "index.html" if path.endswith("/") else target).exists(), ref
+        locs = re.findall(r"<loc>([^<]+)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8"))
+        assert "https://jakpotvin.com/rooms/psychology/" in locs and "https://jakpotvin.com/rooms/warfare/" not in locs
+    finally:
+        assert run_build().returncode == 0
+
+
+def test_an_essay_in_a_full_room_links_to_the_room_s_page(tmp_path):
+    try:
+        assert run_build(None, _six_texts(tmp_path, FULL)).returncode == 0
+        memory = (SITE / "essays" / "what-is-memory-for" / "index.html").read_text(encoding="utf-8")
+        assert '<p class="text-place small" data-added><a href="../../rooms/psychology/">Psychology</a></p>' in memory
+        war = (SITE / "essays" / "offshoring-the-mind" / "index.html").read_text(encoding="utf-8")
+        assert '<a href="../../index.html#s-warfare">War, strategy and defense</a>' in war  # no page: the room itself
+    finally:
+        assert run_build().returncode == 0
+
+
+def test_an_old_room_page_is_cleared():
+    old = SITE / "rooms" / "an-old-room" / "index.html"  # a room that has since been renamed or emptied
+    old.parent.mkdir(parents=True, exist_ok=True)
+    old.write_text("x", encoding="utf-8")
+    try:
+        assert run_build().returncode == 0
+        assert not old.parent.exists()
+    finally:
+        shutil.rmtree(old.parent, ignore_errors=True)

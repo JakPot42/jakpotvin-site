@@ -84,6 +84,10 @@ def test_subscript_marks():
     assert inline("*A*~*s*~", "") == "<em>A</em><sub><em>s</em></sub>"
 
 
+def test_superscript_marks():  # an exponent, as the PDF sets it raised
+    assert inline("*e*^−*kt*^ and 10^9^", "") == "<em>e</em><sup>−<em>kt</em></sup> and 10<sup>9</sup>"
+
+
 def test_a_figure_is_a_picture_beside_the_source_with_its_caption():
     _, body = parse(HEAD + "![A diagram of the modules](universal-inquiry-figure-1.png)\nFigure 1: The *architecture*,\nversion 0.4.\n")
     assert body == ('<figure><a href="universal-inquiry-figure-1.png"><img src="universal-inquiry-figure-1.png" '

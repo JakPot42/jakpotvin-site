@@ -152,22 +152,40 @@ def blocks(page):
 
 def read_allow(src):
     """The differences meant for a text, kept beside its source as texts/<name>.allow, one per line: OLD=NEW (the PDF
-    says OLD, the page says NEW), or 'order: <start of a paragraph>' for a paragraph pdftotext reads out of the PDF's
-    order. Lines starting with # say why. No file: nothing is allowed."""
+    says OLD, the page says NEW; written OLD => NEW when either side holds an equals sign), 'order: <start of a
+    paragraph>' for a paragraph pdftotext reads out of the PDF's order, or 'new table: <its header row's words>' for a
+    table that starts at the top of a page (see repeat_heads). Lines starting with # say why. No file: nothing is
+    allowed."""
     path = pathlib.Path(src).with_suffix(".allow")
-    pairs, order = [], []
+    pairs, order, starts = [], [], []
     for line in path.read_text(encoding="utf-8-sig").splitlines() if path.exists() else []:
         line = line.strip()
         if not line or line.startswith("#"):
             continue
         if line.startswith("order: "):
             order.append(line[len("order: "):])
-        else:
-            old, sep, new = line.partition("=")
+        elif line.startswith("new table: "):
+            starts.append(line[len("new table: "):])
+        else:  # OLD => NEW when either side holds an equals sign of its own (a table's "L = 0" that pdftotext reads "L=0")
+            old, sep, new = line.partition(" => ") if " => " in line else line.partition("=")
             if not sep:
-                sys.exit(f"{path.name}: a line is OLD=NEW or 'order: ...': {line}")
+                sys.exit(f"{path.name}: a line is OLD=NEW, OLD => NEW or 'order: ...': {line}")
             pairs.append((old, new))
-    return pairs, order
+    return pairs, order, starts
+
+
+def repeat_heads(body, starts=()):
+    """Each table's header row as a list of words: a table that runs onto the next page repeats it there. A table the
+    allow file names with 'new table: <its header row's words>' starts a page of its own, so its header is no repeat
+    even when every one of its words was on the page before."""
+    heads = []
+    for thead in re.findall(r"<thead>(.*?)</thead>", body):
+        p = _Article()
+        p.feed(f'<article class="text">{thead}</article>')
+        words = unicodedata.normalize("NFKC", "".join(p.out)).split()
+        if " ".join(words) not in starts:
+            heads.append(words)
+    return heads
 
 
 def order_problems(blocks_, words, allowed):
@@ -202,13 +220,9 @@ def main(argv):
     src = pathlib.Path(page)
     md = src if src.suffix == ".md" else pathlib.Path(__file__).resolve().parent.parent / "texts" / (src.parent.name + ".md")
     meta, body = texts.parse(md.read_text(encoding="utf-8-sig"))
-    more, order_allowed = read_allow(md)
+    more, order_allowed, starts = read_allow(md)
     allow += more
-    heads = []
-    for thead in re.findall(r"<thead>(.*?)</thead>", body):
-        p = _Article()
-        p.feed(f'<article class="text">{thead}</article>')
-        heads.append(unicodedata.normalize("NFKC", "".join(p.out)).split())
+    heads = repeat_heads(body, starts)
     a, b = pdf_words(pdf, meta["short"], meta["kind"], allow, heads), page_words(page)
     ca, cb = collections.Counter(a), collections.Counter(b)
     missing, extra = ca - cb, cb - ca

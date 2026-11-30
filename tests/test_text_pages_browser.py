@@ -1,6 +1,8 @@
 """The essay and paper pages in a real browser (headless Edge): they fit a small phone, a wide table scrolls inside its own
 box, and they read without JavaScript."""
+import collections
 import pathlib
+import re
 
 import pytest
 
@@ -10,10 +12,19 @@ TEXTS = pathlib.Path(__file__).resolve().parent.parent / "texts"
 ESSAY = "essays/offshoring-the-mind/index.html"  # the essay with five tables, one wider than a small phone
 PAGES = [("research" if "\nplace: research\n" in src.read_text(encoding="utf-8") else "essays") + f"/{src.stem}/index.html"
          for src in sorted(TEXTS.glob("*.md"))]  # every text's page
+
+
+def _rooms(src):
+    """The rooms that list a text: an essay's own room, and its also room."""
+    return set(re.findall(r"^(?:place|also): (s-\S+)$", src.read_text(encoding="utf-8"), re.M))
+
+
+ROOM_PAGES = [f"rooms/{a[2:]}/index.html" for a, n in sorted(collections.Counter(
+    r for src in TEXTS.glob("*.md") for r in _rooms(src)).items()) if n > 3]  # a full room's page
 SMALL = dict(width=320, height=640, mobile=True)
 
 
-@pytest.mark.parametrize("path", PAGES)
+@pytest.mark.parametrize("path", PAGES + ROOM_PAGES)
 def test_text_pages_fit_a_small_phone(browser, site, path):  # Review Focus 1: long DOIs, wide tables
     page = browser.open(site.url(path), **SMALL)
     page.wait(0.3)
