@@ -478,6 +478,16 @@ def test_room_words_never_overlap_the_caption(browser, site, w, h, mobile):  # R
         assert rect(page, f"#{rid} .room-text h2")["top"] >= 0, rid
 
 
+@pytest.mark.parametrize("w, h, mobile", [(1440, 900, False), (412, 915, True), (390, 844, True), (360, 740, True),
+                                           (375, 667, True), (915, 412, True), (1280, 600, False), (800, 600, False)])
+def test_a_room_s_list_and_its_link_stay_on_the_screen(browser, site, w, h, mobile):  # 30 Nov: a full room shows three
+    page = open_home(browser, site, dict(width=w, height=h, mobile=mobile))  # and a link; the room clips what overflows
+    for rid in page.eval(LISTED):
+        room_on_screen(page, rid)
+        last = rect(page, f"#{rid} .room-text > :last-child")  # the link to the room's page, or the list itself
+        assert rect(page, f"#{rid} .room-text h2")["top"] >= 0 and last["bottom"] <= h, (rid, last)
+
+
 def test_room_deep_link_lands_on_its_first_painting(browser, site):  # Review Focus 5
     page = open_home(browser, site, DESKTOP, hash="#s-economics")
     page.wait(1.5)

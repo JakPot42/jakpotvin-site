@@ -28,6 +28,15 @@ a sentence and a date: about three fit on a laptop, fewer on a phone. Anything p
    which breaks the one-screen rooms.
 3. Titles only, every one listed: more fit, but a phone still runs out of room as the list grows.
 
+## Decided while building
+
+- Short screens: three texts with their sentences overflowed a 375 by 667 phone and a phone held sideways (915 by
+  412), and the existing overlap test missed it (the caption was pushed off the screen with them). On a phone below
+  700 px tall, and on any screen below 500 px tall, a room lists titles and dates only. A browser test checks eight
+  sizes.
+- A text's body breaks a word that cannot fit its column (`overflow-wrap: break-word`): two papers list 64-character
+  checksums, which widened a 320 px phone's page.
+
 ## Left to the builder
 
 - Short screens: if three items with their sentences do not fit a short screen (a phone held sideways), the room may

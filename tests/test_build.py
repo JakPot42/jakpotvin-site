@@ -751,7 +751,7 @@ def test_a_text_with_a_doi_shows_it_and_tells_google_scholar(tmp_path):
         assert f"DOI: {link}" in home[p:home.index("</section>", p)]  # the Papers list links the DOI beside the PDF
         r = home.index('id="s-philosophy"')
         room = home[r:home.index("</section>", r)]
-        assert f'<a href="research/{slug}/">Labeling Claims by Kind of Support</a>' in room  # listed in a second place
+        assert listed_in_room("s-philosophy", f"research/{slug}")  # listed in a second place
         assert "Coming soon" not in room
         # a text with no DOI yet: no DOI line or tag, the other Scholar tags all the same
         t = (SITE / "essays" / "offshoring-the-mind" / "index.html").read_text(encoding="utf-8")
@@ -795,7 +795,7 @@ def test_the_philosophy_room_lists_universal_inquiry_from_research():
     t = (SITE / "index.html").read_text(encoding="utf-8")
     r = t.index('id="s-philosophy"')
     room = t[r:t.index("</section>", r)]
-    assert '<a href="research/universal-inquiry/">Universal Inquiry</a>' in room  # one page, listed in two places
+    assert listed_in_room("s-philosophy", "research/universal-inquiry")  # one page, listed in two places
     p = t.index('<section class="research-papers"')
     assert 'href="research/universal-inquiry/"' in t[p:t.index("</section>", p)]
 
@@ -825,6 +825,14 @@ def _six_texts(tmp_path, also):
 def room_of(t, anchor):
     r = t.index(f'id="{anchor}"')
     return t[r:t.index("</section>", r)]
+
+
+def listed_in_room(anchor, address):
+    """Whether the room lists the text at address (as research/<slug>): in the room on the home page, or, when the
+    room is full, on the room's own page."""
+    home = room_of((SITE / "index.html").read_text(encoding="utf-8"), anchor)
+    page = SITE / "rooms" / anchor[2:] / "index.html"
+    return f'<a href="{address}/">' in home or (page.exists() and f'<a href="../../{address}/">' in page.read_text(encoding="utf-8"))
 
 
 def test_a_full_room_lists_its_newest_three_and_links_to_its_page(tmp_path):
