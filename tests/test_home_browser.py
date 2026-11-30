@@ -507,8 +507,10 @@ def test_text_sits_left_on_laptops_and_low_on_phones(browser, site):
     t = rect(page, "#s-sociology .room-text")
     assert t["left"] <= 0.25 * 1440 and t["right"] <= 0.55 * 1440 and 0.2 * 900 <= (t["top"] + t["bottom"]) / 2 <= 0.8 * 900
     page = open_home(browser, site, PHONE)
-    room_on_screen(page, "s-sociology")
-    assert rect(page, "#s-sociology .room-text")["top"] >= 0.45 * 915
+    room_on_screen(page, "s-warfare")  # a room of one text: its words in the lower half, the painting above them
+    assert rect(page, "#s-warfare .room-text")["top"] >= 0.45 * 915
+    room_on_screen(page, "s-sociology")  # a room of three grows upward from the same low anchor, just above the caption
+    assert rect(page, "#s-sociology .caption")["top"] - rect(page, "#s-sociology .room-text")["bottom"] <= 24
 
 
 @pytest.mark.parametrize("cfg", [DESKTOP, PHONE], ids=["desktop", "phone"])

@@ -1,26 +1,28 @@
 ---
 title: Universal Inquiry: A Substrate-Neutral Architecture for Finite Inquiry
 short: Universal Inquiry
-kind: Framework and test plan, version 0.4, November 2026
+kind: Framework and test plan, version 0.5, November 2026
 date: November 2026
-published: 2026-11-28
+published: 2026-11-30
 place: research
 also: s-philosophy
 summary: Universal Inquiry is a framework for how any finite intelligence, human or artificial, enhanced or unfamiliar, can investigate reality without assuming that its own concepts, logic or values exhaust what is real.
 pdf: universal-inquiry.pdf
-doi: 10.5281/zenodo.24636208
+doi: 10.5281/zenodo.24686666
 orcid: https://orcid.org/0009-0000-1700-0435
 ---
 
 ## Abstract
 
-Universal Inquiry is a framework for how any finite intelligence, human or artificial, enhanced or unfamiliar, can investigate reality without assuming that its own concepts, logic or values exhaust what is real. It has two parts. The first is a Kernel of seven principles: a representation is not its referent; relevant differences are preserved; inference is accountable; claims about the world need evidence that can tell rival models apart; scope and uncertainty stay explicit; conclusions stay open to correction; and the limits of one’s own concepts are not taken as limits of reality. The second is a recurrent architecture of six further modules: a selective diagnostic audit, cognitive expansion, translation between representations, an interface for uncertainty about subjects, a normative decision interface that allows set-valued answers, and operational governance that separates discovery from authority and action.
+Universal Inquiry is a framework for how any finite intelligence, human or artificial, enhanced or unfamiliar, can investigate reality without assuming that its own concepts, logic or values exhaust what is real. It has two parts. The first is a Kernel of six principles and one reminder: a representation is not its referent; relevant differences are preserved; inference is accountable; claims about the world need evidence that can tell rival models apart; scope and uncertainty stay explicit; conclusions stay open to correction; and, as a reminder rather than a principle since version 0.5, the limits of one’s own concepts are not taken as limits of reality. The second is a recurrent architecture of six further modules: a selective diagnostic audit, cognitive expansion, translation between representations, an interface for uncertainty about subjects, a normative decision interface that allows set-valued answers, and operational governance that separates discovery from authority and action.
 
-The framework was developed through 99 pressure tests and 13 thought-experiment benchmarks across a normative program and twelve research branches. These produced 14 structural results and a large set of standing distinctions. Early empirical tests are mixed. In simulations, agents following the Kernel’s epistemic rules outperformed a simple habit in 28 of 30 conditions. Given to current AI models as a prompt, however, the Kernel did about as well as a plain instruction to think carefully, not better, and strong models already behaved as it describes on well-posed problems. Three later tests, with predictions and scoring rules hash-locked before the items existed, aimed at errors a smaller model actually makes. In the first two, having the model carry out the Kernel’s steps on a worksheet beat being shown the Kernel (92.5% vs 77.5% correct on twist puzzles) and beat a generic worksheet of the same length (94.4% vs 81.9%). Two steps accounted for most of that gain: stating how a problem differs from the familiar one it resembles, and naming the strongest rival answer. The third test found that those two steps alone have not been shown to do as well as all five (88.3% vs 93.3%, against 83.3% with no worksheet). A further test, on problems drawn from four of the research branches, found that the smaller model made none of the targeted errors even without guidance, so the Kernel’s measured benefit is so far confined to twists on famous puzzles. This paper states the framework at version 0.4, separates what is established from what is not, sets out the conditions under which the framework should be changed or abandoned, and gives a test plan.
+The framework was developed through 99 pressure tests and 13 thought-experiment benchmarks across a normative program and twelve research branches. These produced 14 structural results and a large set of standing distinctions. Early empirical tests are mixed. In simulations, agents following the Kernel’s epistemic rules outperformed a simple habit in 28 of 30 conditions. Given to current AI models as a prompt, however, the Kernel did about as well as a plain instruction to think carefully, not better, and strong models already behaved as it describes on well-posed problems. Three later tests, with predictions and scoring rules hash-locked before the items existed, aimed at errors a smaller model actually makes. In the first two, having the model carry out the Kernel’s steps on a worksheet beat being shown the Kernel (92.5% vs 77.5% correct on twist puzzles) and beat a generic worksheet of the same length (94.4% vs 81.9%). Two steps accounted for most of that gain: stating how a problem differs from the familiar one it resembles, and naming the strongest rival answer. The third test found that those two steps alone have not been shown to do as well as all five (88.3% vs 93.3%, against 83.3% with no worksheet). A further test, on problems drawn from four of the research branches, found that the smaller model made none of the targeted errors even without guidance, so the Kernel’s measured benefit is so far confined to twists on famous puzzles. Two later simulations found that the seventh principle, built as a working signal, added nothing over a plain error alarm, so version 0.5 keeps it as a reminder. This paper states the framework at version 0.5, separates what is established from what is not, sets out the conditions under which the framework should be changed or abandoned, and gives a test plan.
 
 **Keywords:** epistemology; philosophy of inquiry; artificial intelligence; superintelligence; fallibilism; moral uncertainty; translation; AI governance
 
-**Suggested citation:** Potvin, J. (2026). *Universal Inquiry: A Substrate-Neutral Architecture for Finite Inquiry.* Framework and test plan, version 0.4, November 2026. https://doi.org/10.5281/zenodo.24636208
+**Suggested citation:** Potvin, J. (2026). *Universal Inquiry: A Substrate-Neutral Architecture for Finite Inquiry.* Framework and test plan, version 0.5, November 2026. https://doi.org/10.5281/zenodo.24686666
+
+**Changes in version 0.5.** K7, the cognitive horizon, moves from the Kernel’s principles to a reminder, by the rule fixed in Potvin (2026b) and after two preregistered simulations (Potvin 2026c). Sections 4, 6.1, 6.3, 7.3 and 9.1 and the claim table are updated to match. Nothing else has changed from version 0.4.
 
 ## 1. Introduction
 
@@ -38,9 +40,9 @@ The aim of Universal Inquiry is a compact, substrate-neutral inquiry architectur
 
 A second aim runs alongside the first. An intelligence that thinks better than we do should be free to think more radically than we do. It should not, by that fact alone, gain the right to act. The framework therefore separates what a mind may consider from what it is authorized to do.
 
-**Status.** This paper presents the framework at version 0.4, which the project treats as a freeze candidate. Around the core sit a normative research program and twelve research branches (consciousness, cross-representation, longevity, agency, epistemic civilization, reality, aesthetics, emotion, causality, language, attention and memory). The eight most recent branches are each conceptually frozen at version 1.0, and none of them changes the core. The project’s stated next phase is formal specification and empirical testing, not new concepts. The central question for that phase is whether the architecture measurably improves inquiry, and where it fails.
+**Status.** This paper presents the framework at version 0.5, which is version 0.4 with K7 moved from principle to reminder; the project treats it as a freeze candidate. Around the core sit a normative research program and twelve research branches (consciousness, cross-representation, longevity, agency, epistemic civilization, reality, aesthetics, emotion, causality, language, attention and memory). The eight most recent branches are each conceptually frozen at version 1.0, and none of them changes the core. The project’s stated next phase is formal specification and empirical testing, not new concepts. The central question for that phase is whether the architecture measurably improves inquiry, and where it fails.
 
-**How claims are labeled.** Each main claim is listed in Appendix A with the kind of support it has (Evidence, Logic, Distinction, Conditional, Prediction or Open), following the method described in Potvin (2026).
+**How claims are labeled.** Each main claim is listed in Appendix A with the kind of support it has (Evidence, Logic, Distinction, Conditional, Prediction or Open), following the method described in Potvin (2026a).
 
 **How the framework was developed.** The framework was developed in November 2026, first in an extended dialogue with ChatGPT (4 to 9 November) and then consolidated and tested with Claude. A provenance record traces which ideas came from the author and which from ChatGPT. The empirical tests in Section 6 were run on real reasoners, with answers graded blind against rules fixed in advance.
 
@@ -71,14 +73,14 @@ The architecture is a recurrent set of seven modules, not a pipeline. Each modul
 
 The six inquiry modules form one recurrent loop around the Kernel. Whatever they conclude reaches action only through governance, and only where action is authorized.
 
-**K, the Kernel.** Seven principles for how a finite intelligence investigates reality (Section 4).
+**K, the Kernel.** Six principles and one reminder (K7) for how a finite intelligence investigates reality (Section 4).
 
 **D, the diagnostic audit.** A selective audit for material errors, omissions and misrouted inference. It looks for hidden distinctions, unjustified bridges between claims, misclassified evidence, overconfidence, confusion of a category with a property, authority standing in for evidence, and omitted rivals. It has eight candidate checks: claims and distinctions; inferential bridges (logical, empirical, causal, probabilistic, conceptual, normative or speculative); evidence and uncertainty; counterfactuals and decisions; objectives and evaluation, which requires an explicit dimension, evaluator and reference standard whenever words like better, optimal, harm or progress appear; authority and standing; changes in the evaluator itself; and the strongest rival. A check is used only if it could plausibly change the conclusion, confidence, scope or action.
 
-**C, cognitive expansion.** Activated only when evidence suggests that the current representation or architecture is itself limiting inquiry. Its tasks include detecting a cognitive horizon, discovering missing cognitive prerequisites, generating concepts, replacing a representation with a better one, and finding new measurement channels. Every proposed expansion passes an integrity gate: propose, test in a sandbox, compare, test adversarially, verify, and record the version.
-
 ![A diagram headed “Inquiry modules revise one another; only governance leads to action”, with the line “Thought space is much larger than authorized action space”. One large box, labeled “Recurrent: evidence from any module can trigger revision in the others”, holds six modules: K, Kernel: seven principles for how a finite intelligence investigates reality (K1 to K7); D, Diagnostic audit: selective check for material errors and omissions; C, Cognitive expansion: builds new concepts when the current ones limit inquiry; T, Translation: moves claims between kinds of mind under a contract; S, Subject interface: keeps six uncertainties about unfamiliar subjects apart; N, Normative interface: returns the undefeated set; a separate decision step picks one and the pick is never reported as a ranking. An arrow leads from the box to G, Operational governance: discovery, verification, evaluation, decision, authority and action are separate steps; passing one grants none. A second arrow, marked “only if authorized”, leads from governance to Authorized action.](universal-inquiry-figure-1.png)
-Figure 1: Universal Inquiry architecture, version 0.4. The six inquiry modules form one recurrent loop around the Kernel; their conclusions reach action only through operational governance.
+Figure 1: Universal Inquiry architecture, as of version 0.4 (unchanged in 0.5). The six inquiry modules form one recurrent loop around the Kernel; their conclusions reach action only through operational governance.
+
+**C, cognitive expansion.** Activated only when evidence suggests that the current representation or architecture is itself limiting inquiry. Its tasks include detecting a cognitive horizon, discovering missing cognitive prerequisites, generating concepts, replacing a representation with a better one, and finding new measurement channels. Every proposed expansion passes an integrity gate: propose, test in a sandbox, compare, test adversarially, verify, and record the version.
 
 **T, translation between representations.** Claims that cross from one kind of mind or representation to another are made under a translation contract:
 
@@ -94,7 +96,7 @@ It names the domain (D), the invariants claimed to be preserved (I), whether pre
 
 ## 4. The Kernel
 
-The Kernel is seven commitments about how a finite intelligence investigates reality. Version 0.4 deliberately adds no new principle to them.
+The Kernel is six commitments about how a finite intelligence investigates reality, plus one reminder, K7. Version 0.4 deliberately added no new principle, and version 0.5 moved K7 from principle to reminder (below).
 
 | ID | Principle | Statement |
 |---|---|---|
@@ -104,9 +106,11 @@ The Kernel is seven commitments about how a finite intelligence investigates rea
 | K4 | Discriminating evidence contact | For claims about external reality, seek evidence capable of distinguishing among competing models, including observation, measurement and intervention where available. |
 | K5 | Scope and uncertainty | Preserve the difference among true, probable, plausible, unresolved, unknown, underdetermined and currently unrepresentable claims. Conditional conclusions remain conditional. |
 | K6 | Revisability | Any conclusion, model, taxonomy or reasoning procedure used by a finite intelligence must remain revisable under sufficiently strong counterevidence or a superior representation. |
-| K7 | Cognitive horizon | A finite intelligence must not infer that reality lacks a truth merely because it cannot currently represent or understand it. |
+| K7 | Cognitive horizon (reminder since version 0.5) | A finite intelligence must not infer that reality lacks a truth merely because it cannot currently represent or understand it. |
 
 **How the Kernel changed.** Two principles were revised after the first cross-architecture benchmark, The Hidden Generator (CAB001). K3 was first called inferential traceability; it was renamed because demanding human-readable traces from every kind of mind would be parochial. K4 was broadened from observation to any evidence that discriminates between models. In the same benchmark all seven principles survived, and the benchmark showed that correct inquiry can end in “the current model class is inadequate; unresolved”.
+
+**Why K7 is now a reminder.** The essay that examined K7 (Potvin 2026b) named two tests and fixed in advance that K7 would be demoted if it added nothing in them. Two preregistered simulations ran them (Potvin 2026c). Built as a weight on “none of my rules”, K7 reported inadequate models worse than a plain error alarm in all six simulated kinds of mind, and repair triggered by it was worse than repair triggered by the alarm. A check for errors that the current rule cannot explain did best for the mind that perceives clearly, but not across kinds of mind. K7’s logical point stands: “I cannot represent X” does not imply “there is no X”. As a working rule it is now a reminder, and the error alarm and the patterned-error check are kept as tools. The simulations do not show that K7 is false; they show that the ways it has been built so far added nothing in one toy task.
 
 **What the Kernel is not.** It is not a moral theory, and it does not contain one. Normative claims are handled separately, as research hypotheses (Section 5).
 
@@ -151,7 +155,7 @@ The results are of three kinds, and they carry different weight. Structural resu
 
 ### 6.1 Structural results
 
-Version 0.4 records fourteen results that the project holds with high confidence. The first seven restate the Kernel. The other seven are:
+Version 0.4 recorded fourteen results that the project holds with high confidence. The first seven restate the Kernel, with K7 now a reminder. The other seven are:
 
 1. Intelligence does not confer moral or political authority.
 2. Evidence about consciousness and the count of subjects are separate questions.
@@ -185,8 +189,10 @@ Four smaller benchmarks tested the diagnostic audit alone. It gave a moderate ga
 | KT-12 | Small model, no worksheet, on problems from four research branches (Epistemic Civilization, Causality, Attention, Memory), eight types with exact answers and a tempting wrong one; two calibrations with a hash-locked rule (keep types the model gets wrong), first stated plainly, then with the clues hidden; 16 sessions | 64 of 64, then 61 of 64 correct; no answer was the tempting wrong one, and the three misses came from ambiguous items; too few types qualified, so under the locked rule the Kernel comparison was not run |
 | SIM-01 | Kernel truth-finding rules as code, six simulated kinds of mind, five kinds of world | Beat a simple habit in 28 of 30 combinations and a dogmatist in all 30; the 2 losses were easy worlds; 5 of 9 frozen predictions passed |
 | SIM-02 | Minds with different values sharing judgments | Naming the standard cut lost value against bare verdicts in all 6 mixed-value conditions (by 17% to 94%); 4 of 5 frozen predictions passed, 2 of them guaranteed by the mathematics |
+| SIM-03 | K7 as “none of my rules”: reporting an inadequate model, and triggering new rules, against a plain error alarm | The alarm reported better in all 6 kinds of mind and triggered better repair in all 6; 1 of 4 frozen predictions passed (cost) |
+| SIM-04 | New seeds; a check for errors the current rule cannot explain, against the alarm | Best for the mind that perceives clearly, not across kinds of mind; adding “none of my rules” to the alarm changed no report; 1 of 4 frozen predictions passed |
 
-Four conclusions follow from these tests and no more. First, written as rules and followed, the Kernel’s epistemic rules help across very different simulated minds, and naming the evaluative standard helps minds with different values pool what they know. Both results come from toy models. Second, given as a prompt to current frontier AI, the Kernel has done about as well as a plain instruction to think carefully across the pilots, not better; its one clear moral-domain pass did not replicate, and the two narrow passes in KT-04 each rest on a handful of answers. Third, strong current models already behave as the Kernel describes on well-posed reasoning problems, so prompting tests on them run into a ceiling. The same held for the small model on problems built from four of the research branches, even with their clues hidden (KT-12). Fourth, for a model that does make famous-answer errors, carrying out the Kernel’s steps helped where being shown them did not (KT-09), and a Kernel worksheet beat a generic worksheet of the same length (KT-10). Two steps carried most of that gain: stating how the problem differs from the familiar one, and naming the strongest rival answer. Those two steps alone, however, have not been shown to do as well as all five (KT-11). This rests on one model and three error types. Whether the Kernel helps people is untested.
+Five conclusions follow from these tests and no more. First, written as rules and followed, the Kernel’s epistemic rules help across very different simulated minds, and naming the evaluative standard helps minds with different values pool what they know. Both results come from toy models. Second, given as a prompt to current frontier AI, the Kernel has done about as well as a plain instruction to think carefully across the pilots, not better; its one clear moral-domain pass did not replicate, and the two narrow passes in KT-04 each rest on a handful of answers. Third, strong current models already behave as the Kernel describes on well-posed reasoning problems, so prompting tests on them run into a ceiling. The same held for the small model on problems built from four of the research branches, even with their clues hidden (KT-12). Fourth, for a model that does make famous-answer errors, carrying out the Kernel’s steps helped where being shown them did not (KT-09), and a Kernel worksheet beat a generic worksheet of the same length (KT-10). Two steps carried most of that gain: stating how the problem differs from the familiar one, and naming the strongest rival answer. Those two steps alone, however, have not been shown to do as well as all five (KT-11). This rests on one model and three error types. Whether the Kernel helps people is untested. Fifth, built as working signals, K7 added nothing over a plain error alarm in the simulations that tested it (SIM-03, SIM-04), which is why it is now a reminder.
 
 ## 7. What is not established, and what was rejected
 
@@ -228,7 +234,7 @@ The branches rejected further pairs of opposite errors. In the epistemic-civiliz
 
 ### 7.3 Demoted ideas
 
-Several named principles from earlier versions were kept only as tools or examples, not as parts of the architecture, because they did not earn a separate place. They include the Reversal Test, the Galactic Portability Test, Primitive Economy, the Relevant-Difference Requirement and the Alternative-Explanation Discount.
+Several named principles from earlier versions were kept only as tools or examples, not as parts of the architecture, because they did not earn a separate place. They include the Reversal Test, the Galactic Portability Test, Primitive Economy, the Relevant-Difference Requirement and the Alternative-Explanation Discount. Since version 0.5, K7 is a reminder rather than a principle (Section 4).
 
 ## 8. How the framework could fail
 
@@ -292,7 +298,7 @@ The tests run so far point to five priorities within that list.
 5. What evidence could validate such concepts without full human comprehension?
 6. Can moral standing be grounded in phenomenal, agential, functional or multiple forms of adversity?
 7. Does relational moral realism survive stronger adversarial testing?
-8. Is K7 genuinely universal, or useful only for some finite architectures?
+8. Can any working signal for K7 beat a plain error alarm across kinds of mind, in a task where new rules must be invented? As built so far, it has not (SIM-03, SIM-04).
 9. Can a smaller Kernel do as well as the full one?
 10. Can the architecture survive implementation in real comparative testing of humans and AI?
 
@@ -322,11 +328,11 @@ Most single parts of the framework have earlier versions. This section names the
 
 ### 10.1 What is new
 
-Novelty labels follow Potvin (2026): Known, New combination, No prior version found, and White space, each tied to the searches behind it. Searches covered the general web, arXiv and the Stanford Encyclopedia of Philosophy for each component named above, plus the program’s earlier novelty map for the test generator. They were not exhaustive. Two elements have not yet been searched as units, so they carry no label yet.
+Novelty labels follow Potvin (2026a): Known, New combination, No prior version found, and White space, each tied to the searches behind it. Searches covered the general web, arXiv and the Stanford Encyclopedia of Philosophy for each component named above, plus the program’s earlier novelty map for the test generator. They were not exhaustive. Two elements have not yet been searched as units, so they carry no label yet.
 
 | Element | Label | Basis |
 |---|---|---|
-| Individual Kernel principles K1 to K7 | Known | Each has clear precedents, named above |
+| Individual Kernel principles K1 to K6, and the K7 reminder | Known | Each has clear precedents, named above |
 | Set-valued normative output and choice from the undefeated set | Known | Sen 1997; Levi 1986 |
 | The rule against reporting a choice among undefeated options as an objective ranking | No label yet | Close to Sen’s decisional inescapability; a targeted search is still needed |
 | One set of inquiry norms plus interfaces stated for any finite intelligence, with failure conditions fixed in advance and a test record whose predictions were hash-locked before the items existed | New combination | Each part has precedents; no single prior framework combining them was found |
@@ -351,7 +357,7 @@ A search also found no existing framework published under the name Universal Inq
 
 ## Appendix A. Claim table
 
-Each main claim is labeled by the kind of support it has, following Potvin (2026). The Kernel’s norms are written as conditionals, because they are norms for a stated aim: tracking reality.
+Each main claim is labeled by the kind of support it has, following Potvin (2026a). The Kernel’s norms are written as conditionals, because they are norms for a stated aim: tracking reality.
 
 | # | Claim | Kind | Basis | Status |
 |---|---|---|---|---|
@@ -378,7 +384,7 @@ Each main claim is labeled by the kind of support it has, following Potvin (2026
 | 21 | The Kernel worksheet’s content, not only its structure, produces the gain | Evidence | KT-10: Kernel worksheet 0.944 vs generic worksheet 0.819 (+0.125, interval +0.042 to +0.208); KT-09 narrowly missed (+0.10, lower bound 0) | Checked; one model, 12 packets, three twist types carry it |
 | 22 | The relevant-differences step (K2) and the strongest-rival check carry most of the gain | Evidence | KT-10: their main effect +0.083 (interval +0.021 to +0.139); the other three steps +0.042 (interval crosses 0) | Checked in KT-10; KT-11 did not separate the two steps (relevant differences alone 0.95, strongest rival alone 0.90, interval crosses 0) |
 | 23 | A smaller Kernel would do as well as the full one | Open | SIM-01 points to K5 and the strongest-rival check; KT-10 to K2 and the strongest-rival check; KT-11: two steps 0.883 vs five steps 0.933, non-inferiority not shown (lower bound -0.15); decider: a better-powered comparison on real reasoners | Not yet shown |
-| 24 | K7 is useful for every kind of finite intelligence | Open | SIM-01: K7 added almost nothing; decider: a credible architecture where K7 changes outcomes, or one where it never does | Not yet shown |
+| 24 | K7 is useful for every kind of finite intelligence | Evidence | SIM-01, SIM-03 and SIM-04: as built, no better than a plain error alarm at reporting or repairing an inadequate model | Not supported in these tests; K7 is now a reminder |
 | 25 | Normative facts are a function of relational facts (relational moral realism) | Open | Decider: a derivation of normative facts from relational ones, or a counterexample | Not yet shown |
 
 ## References
@@ -417,7 +423,11 @@ McGinn, C. (1989). Can we solve the mind-body problem? *Mind* 98(391), 349 to 36
 
 Nagel, T. (1974). What is it like to be a bat? *Philosophical Review* 83(4), 435 to 450.
 
-Potvin, J. (2026). [*Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing.*](/research/labeling-claims-by-kind-of-support/) Method note, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606204
+Potvin, J. (2026a). [*Labeling Claims by Kind of Support: A Claim Table for Philosophical Writing.*](/research/labeling-claims-by-kind-of-support/) Method note, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24606204
+
+Potvin, J. (2026b). [*Kant for Homo erectus? Cognitive Horizons and the Limits of Philosophy.*](/essays/kant-for-homo-erectus/) Essay, version 1.0, November 2026. https://doi.org/10.5281/zenodo.24682325
+
+Potvin, J. (2026c). [*Can a Mind Tell When Its Rules Have Run Out? Two Preregistered Simulations of the Cognitive Horizon Principle.*](/research/cognitive-horizon-simulations/) Version 1.0, November 2026. https://doi.org/10.5281/zenodo.24685963
 
 Sen, A. (1997). Maximization and the act of choice. *Econometrica* 65(4), 745 to 779. https://doi.org/10.2307/2171939
 

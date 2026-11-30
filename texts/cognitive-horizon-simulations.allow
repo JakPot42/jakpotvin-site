@@ -1,0 +1,12 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# The running header's version line on pages 4 and 5, which pdftotext reads in the middle of the balanced-accuracy
+# table there instead of at the top of the page (so it is not dropped as a header):
+Version 1.0, November 2026 Difference (95% interval)=Difference (95% interval)
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+groundtruth=ground-truth
+pp. 286295=pp. 286-295
+openminded=open-minded
+# Addresses the PDF breaks at the end of a line:
+https://doi. org/10.1214/17-BA1085=https://doi.org/10.1214/17-BA1085
+https://doi.org/10.1609/aa ai.v31i1.10821=https://doi.org/10.1609/aaai.v31i1.10821

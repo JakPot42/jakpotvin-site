@@ -9,11 +9,14 @@ Max⪰N (CN ),=Max⪰N(CN),
 from UN .=from UN.
 W →R→A→N →P →D→X=W → R → A → N → P → D → X
 Bf , Bg=Bf, Bg
-# Words split at the end of a page or inside a list item, which pdftotext leaves split:
-ev- idence=evidence
+# A word split inside a list item, which pdftotext leaves split:
 Ker- nel’s=Kernel’s
+# "overconfidence" is split across the page break from page 3 to page 4, and Figure 1's caption heads page 4, so
+# pdftotext reads the caption between the two halves; the page joins the word and puts the figure after the paragraph:
+overcon- Figure 1: Universal Inquiry architecture, as of version 0.4 (unchanged in 0.5). The six inquiry modules form one recurrent loop around the Kernel; their conclusions reach action only through operational governance. fidence,=overconfidence, Figure 1: Universal Inquiry architecture, as of version 0.4 (unchanged in 0.5). The six inquiry modules form one recurrent loop around the Kernel; their conclusions reach action only through operational governance.
 # Real hyphens that fall at the end of a line, which pdftotext joins up:
 KT05=KT-05
+(KT10).=(KT-10).
 relevantdifferences=relevant-differences
 # Addresses the PDF breaks at the end of a line or a page:
 https://doi.org/10.1007/s10539-0209734-7=https://doi.org/10.1007/s10539-020-9734-7
@@ -21,5 +24,6 @@ https://doi.org/10.1086/33 9673=https://doi.org/10.1086/339673
 https: //doi.org/10.48550/arXiv.1805.00899=https://doi.org/10.48550/arXiv.1805.00899
 https: //doi.org/10.1007/s10462-018-9646-y=https://doi.org/10.1007/s10462-018-9646-y
 https://doi.or g/10.2307/2171939=https://doi.org/10.2307/2171939
-# Figure 1 sits in the middle of this paragraph in the PDF (the page breaks around it); on the page it follows it:
-order: C, cognitive expansion.
+https://doi.org/10.5281/zenodo.246 85963=https://doi.org/10.5281/zenodo.24685963
+# Figure 1 sits in the middle of this paragraph in the PDF (at the top of page 4); on the page it follows it:
+order: D, the diagnostic audit.

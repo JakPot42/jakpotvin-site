@@ -528,7 +528,7 @@ def test_style_and_script_addresses_change_with_their_files():
 
 # ---------------------------------------------------------------- essays and papers (27 November 2026)
 
-KNOWN_TEXTS = {  # the first seven texts, as Jak approved them: address folder: (title, kind line, summary)
+KNOWN_TEXTS = {  # the first seven texts, as Jak approved them (Universal Inquiry now at v0.5): folder: (title, kind, summary)
     "essays/offshoring-the-mind": (
         "Offshoring the Mind: AI Dependence, Lost Capability and the Risk of a Cold Standoff Between Humans and AI",
         "Version 1.0, November 2026",
@@ -551,7 +551,7 @@ KNOWN_TEXTS = {  # the first seven texts, as Jak approved them: address folder: 
         "paper is listed in a table with its kind, its basis and its status, and no main claim may rest only on opinion."),
     "research/universal-inquiry": (
         "Universal Inquiry: A Substrate-Neutral Architecture for Finite Inquiry",
-        "Framework and test plan, version 0.4, November 2026",
+        "Framework and test plan, version 0.5, November 2026",  # v0.5 replaced v0.4 on 30 Nov, on Jak's word
         "Universal Inquiry is a framework for how any finite intelligence, human or artificial, enhanced or unfamiliar, can "
         "investigate reality without assuming that its own concepts, logic or values exhaust what is real."),
     "essays/after-necessity": (

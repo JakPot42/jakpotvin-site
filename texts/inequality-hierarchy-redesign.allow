@@ -1,0 +1,24 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Words split at the end of a line or a page, which pdftotext leaves split:
+nu- merical=numerical
+produc- ing=producing
+un- derstand=understand
+worth- less=worthless
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+arealevel=area-level
+PropensityInevitability=Propensity-Inevitability
+levellingdown=levelling-down
+LawfordSmith=Lawford-Smith
+PatternProcess=Pattern-Process
+twentyfirst=twenty-first
+s41562-02101059-y=s41562-021-01059-y
+# Addresses the PDF breaks at the end of a line:
+https://www.cu imc.columbia.edu=https://www.cuimc.columbia.edu
+https://doi.org/10.1037/bu l0000470=https://doi.org/10.1037/bul0000470
+https://doi.org/ 10.1038/s41467-026-68410-7=https://doi.org/10.1038/s41467-026-68410-7
+https://doi.or g/10.1073/pnas.2422543121=https://doi.org/10.1073/pnas.2422543121
+https://doi.org/10.1016/j.evolhumbehav.2 024.05.005=https://doi.org/10.1016/j.evolhumbehav.2024.05.005
+https: //doi.org/10.1038/s41586-025-09797-z=https://doi.org/10.1038/s41586-025-09797-z
+https://doi.org/10.118 6/1472-6939-15-67=https://doi.org/10.1186/1472-6939-15-67
+https://doi.org/10.1038/s415 86-024-08300-4=https://doi.org/10.1038/s41586-024-08300-4
