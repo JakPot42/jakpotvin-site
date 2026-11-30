@@ -1,0 +1,11 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Figure 1's own labels (axis values, axis title, line labels, the dashed line's label), shown in the picture:
+70% Share of waking hours 60% 50% 40% 52.7% Necessity Crossover: half of waking hours 30% 20% 2003 2008 2013 2019 D3 broad 60.5% D2 obligations 51.4% D1 paid work 22.2% 2025=
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+workrelated activities=work-related activities
+USDL26-1022=USDL-26-1022
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10.1162/qjec.122.3 .969=https://doi.org/10.1162/qjec.122.3.969
+https://www.bls.gov/tus/tabl es.htm=https://www.bls.gov/tus/tables.htm
+https://doi.org/10.1007/s11205010-9732-2=https://doi.org/10.1007/s11205-010-9732-2

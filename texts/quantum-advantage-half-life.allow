@@ -1,0 +1,24 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# The display formula: pdftotext reads the product's limit and the fraction's denominator out of place (after NFKC the
+# math italic letters read as plain ones); on the page the limit follows the product sign and the fraction is di/ni:
+∏ (1 − di ) , ti≤t ni H=∏ti≤t (1 − di/ni), H
+# Figure 1's own labels (axis values and titles, the half-life note, the legend, the counts under the axis), shown in the picture:
+Share of claims still unmatched 100% 80% 60% 40% Half-life: 915 days (2.5 years) 20% Strict: faster classical run Main: weak or strong refutation 0% 0 1 2 3 4 5 6 Years since the claim Claims still watched and unmatched (main): 11 9 7 4 2 1 0=
+# Words split at the end of a page, which pdftotext leaves split:
+quantum ad- vantage=quantum advantage
+simula- tion=simulation
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+is the halflife.=is the half-life.
+24(3): 223235.=24(3): 223-235.
+https://doi.org/10.1038/s41586-026-105236.=https://doi.org/10.1038/s41586-026-10523-6.
+# Addresses the PDF breaks at the end of a line or a page:
+https://www.ibm.com/quantum/blog/quantum-advantag e-tracker=https://www.ibm.com/quantum/blog/quantum-advantage-tracker
+https://doi.org/ 10.1103/PhysRevLett.134.090601=https://doi.org/10.1103/PhysRevLett.134.090601
+https://arxiv. org/abs/2603.09901=https://arxiv.org/abs/2603.09901
+https: //www.ibm.com/quantum/blog/quantum-advantage=https://www.ibm.com/quantum/blog/quantum-advantage
+https://doi.org/10.1080/016214 59.1958.10501452=https://doi.org/10.1080/01621459.1958.10501452
+https://doi.org/10 .1038/s41567-024-02535-8=https://doi.org/10.1038/s41567-024-02535-8
+https://doi.org/10.1103/PhysRevLett.129.09 0502=https://doi.org/10.1103/PhysRevLett.129.090502
+https://doi.org/10.110 3/PRXQuantum.5.010308=https://doi.org/10.1103/PRXQuantum.5.010308
+https://doi.org/10.1093/ns r/nwae317=https://doi.org/10.1093/nsr/nwae317

@@ -1,0 +1,14 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# A word split at the end of a page, which pdftotext leaves split:
+are all estab- lished.=are all established.
+# A real hyphen that falls at the end of a line, which pdftotext joins up:
+KleimanWeiner=Kleiman-Weiner
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10.1136/bmj.1. 4877.1451=https://doi.org/10.1136/bmj.1.4877.1451
+https://doi.org/10.1136/bmj.38 142.554479.AE=https://doi.org/10.1136/bmj.38142.554479.AE
+https://doi.org/10 .1093/aje/kwv254=https://doi.org/10.1093/aje/kwv254
+https://doi.org/10.1001/jama.280.7 .605=https://doi.org/10.1001/jama.280.7.605
+https://doi.org/10.2307/ 2025310=https://doi.org/10.2307/2025310
+https://doi.org/ 10.1214/10-STS330=https://doi.org/10.1214/10-STS330
+https://doi.org/10.100 1/jama.288.3.321=https://doi.org/10.1001/jama.288.3.321

@@ -1,0 +1,22 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Words split at the end of a page or inside a list item, which pdftotext leaves split:
+a discrete sym- bolic notation=a discrete symbolic notation
+conceptual architec- tures apart=conceptual architectures apart
+not yet cap- tured.=not yet captured.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+EmpiricalConceptual=Empirical-Conceptual
+https://doi.org/10.18653/v1/2024.acllong.820=https://doi.org/10.18653/v1/2024.acl-long.820
+# Addresses the PDF breaks at the end of a line:
+https://doi.org/10.59161/C CM2013REC1E=https://doi.org/10.59161/CCM2013REC1E
+https://www.bipm .org/en/-/ccm-2017-recommendation-1=https://www.bipm.org/en/-/ccm-2017-recommendation-1
+https://doi.or g/10.1215/00318108-1334478=https://doi.org/10.1215/00318108-1334478
+https://doi.org/10.1080/0020174X.2 020.1817141=https://doi.org/10.1080/0020174X.2020.1817141
+https://doi.org/10.1038/s4 1586-024-07522-w=https://doi.org/10.1038/s41586-024-07522-w
+https: //doi.org/10.1016/j.cognition.2008.04.007=https://doi.org/10.1016/j.cognition.2008.04.007
+https://iau.org/administration/resolutions/gener al_assemblies=https://iau.org/administration/resolutions/general_assemblies
+https://doi.org/10.1016/j.co gnition.2020.104281=https://doi.org/10.1016/j.cognition.2020.104281
+https://doi. org/10.1093/mind/XCVIII.391.349=https://doi.org/10.1093/mind/XCVIII.391.349
+https://phys.org/news756 25093.html=https://phys.org/news75625093.html
+https://doi.org/ 10.1086/508861=https://doi.org/10.1086/508861
+https: //doi.org/10.1073/pnas.0701644104=https://doi.org/10.1073/pnas.0701644104

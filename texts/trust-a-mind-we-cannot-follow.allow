@@ -1,0 +1,13 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+readingcomprehension=reading-comprehension
+selfmodification=self-modification
+“ProverVerifier=“Prover-Verifier
+IntegrityGated=Integrity-Gated
+# Addresses the PDF breaks at the end of a line:
+https://doi.org/10.114 5/263699.263712=https://doi.org/10.1145/263699.263712
+https://transformer-circuits.pub/2 024/scaling-monosemanticity/=https://transformer-circuits.pub/2024/scaling-monosemanticity/
+# The table "Part | Templeton et al. (2024)" starts at the top of page 5, so its header is not a repeat, though each
+# of its words is on page 4 (in the table before it and in the paragraph above it):
+new table: Part Templeton et al. (2024)

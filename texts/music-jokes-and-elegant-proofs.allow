@@ -1,0 +1,12 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+mindindependent=mind-independent
+incongruityresolution=incongruity-resolution
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10.1016/j.cub.20 19.09.067=https://doi.org/10.1016/j.cub.2019.09.067
+https://doi.org/10.1111/j.17456924.2008.00073.x=https://doi.org/10.1111/j.1745-6924.2008.00073.x
+https://doi.org/10.1007/s40732017-0228-1=https://doi.org/10.1007/s40732-017-0228-1
+https: //doi.org/10.1109/TEVC.2006.890271=https://doi.org/10.1109/TEVC.2006.890271
+https://doi.org/10.1109/ TAMD.2010.2056368=https://doi.org/10.1109/TAMD.2010.2056368
+https://doi.org/10 .3389/fnhum.2014.00068=https://doi.org/10.3389/fnhum.2014.00068

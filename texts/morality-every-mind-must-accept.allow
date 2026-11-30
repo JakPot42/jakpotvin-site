@@ -1,0 +1,12 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Words split at the end of a line or a page, which pdftotext leaves split:
+is consti- tuted=is constituted
+Representation Hy- pothesis.”=Representation Hypothesis.”
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+decisionrelevant=decision-relevant
+FewestPrimitives=Fewest-Primitives
+# Addresses the PDF breaks at the end of a line:
+https://doi.org/10.1038/ s41586-018-0637-6=https://doi.org/10.1038/s41586-018-0637-6
+https://doi.org/10.1086/3396 73=https://doi.org/10.1086/339673
+https://doi.or g/10.2307/2171939=https://doi.org/10.2307/2171939

@@ -1,0 +1,9 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# A real hyphen that falls at the end of a line, which pdftotext joins up:
+publicationbased=publication-based
+# Addresses the PDF breaks at the end of a line:
+https://doi.org/10.7 208/chicago/9780226613475.003.0005=https://doi.org/10.7208/chicago/9780226613475.003.0005
+https://doi.org/10.1111/j.14 67-937X.2008.00531.x=https://doi.org/10.1111/j.1467-937X.2008.00531.x
+https://doi.or g/10.1016/j.techfore.2013.08.023=https://doi.org/10.1016/j.techfore.2013.08.023
+https://doi.org/10.2 0944/preprints202603.1385.v1=https://doi.org/10.20944/preprints202603.1385.v1

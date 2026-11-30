@@ -1,0 +1,17 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# A word split at the end of a page, which pdftotext leaves split:
+Au- tonomous=Autonomous
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+It is memberdependent=It is member-dependent
+Exactphrase searches=Exact-phrase searches
+# Addresses the PDF breaks at the end of a line (where the break falls at a real hyphen, pdftotext also drops it):
+https://news.bloomberglaw.com/daily-tax-report/zeroperson-companies=https://news.bloomberglaw.com/daily-tax-report/zero-person-companies
+https://clsbluesky.law.columbia.edu/2026/11/16 /we-are-not-ready=https://clsbluesky.law.columbia.edu/2026/11/16/we-are-not-ready
+https://www.iod.com/resources/scienceinnovation-and-tech=https://www.iod.com/resources/science-innovation-and-tech
+2025/11/ai-zeroperson-company-experiment=2025/11/ai-zero-person-company-experiment
+https://kpmg.com/nl/nl/overons/pers-en-media=https://kpmg.com/nl/nl/over-ons/pers-en-media
+over-ai-agents-ende-toekomst-van-wer.html=over-ai-agents-en-de-toekomst-van-wer.html
+https://doi.org/10.1007/s10676004-3422-1=https://doi.org/10.1007/s10676-004-3422-1
+https://doi.org/10.3389/ frobt.2018.00015=https://doi.org/10.3389/frobt.2018.00015
+faculteit-economie-en-bedrijfskund e/news=faculteit-economie-en-bedrijfskunde/news

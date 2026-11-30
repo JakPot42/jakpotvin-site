@@ -1,0 +1,17 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# A word split at the end of a line, which pdftotext leaves split:
+Lindquist and col- leagues.=Lindquist and colleagues.
+# A real hyphen that falls at the end of a line, which pdftotext joins up:
+but goaldirected autonomy=but goal-directed autonomy
+# A page range whose hyphen falls at the end of a line, which pdftotext joins up:
+101(45): 1607516080.=101(45): 16075-16080.
+# Addresses the PDF breaks at the end of a line:
+https: //doi.org/10.1093/scan/nsw154=https://doi.org/10.1093/scan/nsw154
+https://doi.org/10.1126/ science.275.5304.1293=https://doi.org/10.1126/science.275.5304.1293
+https: //doi.org/10.1016/S0893-6080(02)00044-8=https://doi.org/10.1016/S0893-6080(02)00044-8
+https://doi.org/10.1 016/j.neuron.2012.02.004=https://doi.org/10.1016/j.neuron.2012.02.004
+https: //doi.org/10.1017/S0140525X11000446=https://doi.org/10.1017/S0140525X11000446
+https://doi.org/10.1007/s10994-0175666-0=https://doi.org/10.1007/s10994-017-5666-0
+https://doi.org/10 .1111/j.0956-7976.2005.01553.x=https://doi.org/10.1111/j.0956-7976.2005.01553.x
+https: //transformer-circuits.pub/2026/emotions/index.html=https://transformer-circuits.pub/2026/emotions/index.html

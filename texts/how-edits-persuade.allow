@@ -1,0 +1,16 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# The display formula: the fraction ln 2 over k is written ln 2/k on one line (after NFKC the math italic letters read
+# as plain ones):
+ln 2 k Stimuli.=ln 2/k Stimuli.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+through secondorder beliefs=through second-order beliefs
+metaanalysis=meta-analysis
+# Addresses the PDF breaks at the end of a line:
+https://doi.org/10.17645/mac .11755=https://doi.org/10.17645/mac.11755
+https://doi.org/10 .1111/j.0092-5853.2005.00130.x=https://doi.org/10.1111/j.0092-5853.2005.00130.x
+https: //doi.org/10.1126/sciadv.abc4046=https://doi.org/10.1126/sciadv.abc4046
+https://doi. org/10.33621/jdsr.v6i1.201=https://doi.org/10.33621/jdsr.v6i1.201
+https://doi.org/10 .1080/10584609.2013.828143=https://doi.org/10.1080/10584609.2013.828143
+https://doi.org/10.1016/j.neul et.2022.136623=https://doi.org/10.1016/j.neulet.2022.136623
+https://digitalcommons.lmu.edu/h onors-thesis/564=https://digitalcommons.lmu.edu/honors-thesis/564

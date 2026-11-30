@@ -1,0 +1,16 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+machinetranslated=machine-translated
+backtranslations=back-translations
+# Addresses the PDF breaks at the end of a line or a page:
+https://www.apple.com/ie/newsroom/2025/11/live-translation-on-airpods-expandsto-the-eu/=https://www.apple.com/ie/newsroom/2025/11/live-translation-on-airpods-expands-to-the-eu/
+https://doi.org/10.1075/btl. 157=https://doi.org/10.1075/btl.157
+https://doi.org/ 10.1007/s00146-023-01681-6=https://doi.org/10.1007/s00146-023-01681-6
+https: //doi.org/10.1145/2531602.2531702=https://doi.org/10.1145/2531602.2531702
+https://doi.org/10.1 145/2702123.2702407=https://doi.org/10.1145/2702123.2702407
+https://doi.org/10.1038/s41598023-30938-9=https://doi.org/10.1038/s41598-023-30938-9
+https://doi.org/10.1001/jamainternmed.2018 .7653=https://doi.org/10.1001/jamainternmed.2018.7653
+https://doi.org/10.1145/3531146.35 33244=https://doi.org/10.1145/3531146.3533244
+https://doi. org/10.1023/A:1020867916902=https://doi.org/10.1023/A:1020867916902
+https://doi.org/ 10.1145/3706598.3713626=https://doi.org/10.1145/3706598.3713626

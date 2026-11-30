@@ -1,0 +1,16 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens that fall at the end of a line or a page, which pdftotext joins up or leaves split:
+metaanalysis=meta-analysis
+tworeading=two-reading
+Text- Annotation=Text-Annotation
+# In the pilot table the PDF prints "A / B" on its own line; pdftotext closes up the spaces:
+(E1), A/B=(E1), A / B
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10.1007/BF021389 40=https://doi.org/10.1007/BF02138940
+https: //doi.org/10.1073/pnas.2305016120=https://doi.org/10.1073/pnas.2305016120
+https://doi.org/10.1 073/pnas.1708274114=https://doi.org/10.1073/pnas.1708274114
+https://plato.stanford.edu/entries/experimentalphilosophy/=https://plato.stanford.edu/entries/experimental-philosophy/
+https://iep.utm.edu/scho penh/=https://iep.utm.edu/schopenh/
+https://iep.utm.edu/niet zsch/=https://iep.utm.edu/nietzsch/
+https://doi.org/10.1038/sd ata.2015.75=https://doi.org/10.1038/sdata.2015.75
