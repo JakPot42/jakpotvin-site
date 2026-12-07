@@ -358,10 +358,11 @@ def room(anchor, title, note=None, cls="room"):
             f'<span aria-hidden="true"> &rarr;</span></a>' if anchor in FULL_ROOMS else "")
     words = (essay_list(ESSAYS[anchor][:ROOM_SHOWN]) + more if anchor in ESSAYS  # a room with essays lists them in place of its note
              else f'<p class="room-soon">{one("room note: " + title) if note is None else note}</p>')
-    papers = [t for t in TEXTS if t["folder"] == "research"]
-    if anchor == "research" and papers:  # Research lists its newest papers too, then all of them in the list below it
-        words = (essay_list(papers[:ROOM_SHOWN]) + f'<a class="room-more" href="#papers-h">All {len(PAPERS)} papers'
-                 f'<span aria-hidden="true"> &darr;</span></a><p class="room-line">{note}</p>')
+    if anchor == "research":  # Research lists its newest papers, then a link to its own page with all of them
+        papers = [t for t in TEXTS if t["folder"] == "research"]
+        label = f"All {len(PAPERS)} papers" if len(PAPERS) > 1 else "The paper"
+        words = ((essay_list(papers[:ROOM_SHOWN]) if papers else "") + f'<a class="room-more" href="research/">{label}'
+                 f'<span aria-hidden="true"> &rarr;</span></a><p class="room-line">{note}</p>')
     slides = "".join(slide(p, on=(k == 0), fill=True) for k, p in enumerate(ps))
     cap = (f'<div class="caption"><span class="yr">{ps[0][3]}</span> <span class="what">{ps[0][4]}</span> '
            f'<span class="credit">{SHORT[ps[0][0]]}</span></div>') if ps else ""
@@ -416,24 +417,16 @@ PERSON_LD = (ld({"@context": "https://schema.org", "@type": "Person", "name": NA
                  "sameAs": _same})
              + ld({"@context": "https://schema.org", "@type": "WebSite", "name": NAME, "url": SITE_URL}))
 
-def paper(p):
-    """One paper in the Research section: its title, where it stands, its summary, and its links one per line."""
-    links = "<br>".join(sitetext.inline(line) for line in p["links"])
-    return (f'<article class="paper">\n<h3>{sitetext.inline(p["title"])}</h3>\n<p class="small">{sitetext.inline(p["status"])}</p>\n'
-            f'<p>{sitetext.inline(p["summary"])}</p>\n' + (f'<p class="small">{links}</p>\n' if links else "") + "</article>\n")
+def paper(p, root):
+    """One paper on the Research page: its title, where it stands, its summary, and its links one per line."""
+    links = "<br>".join(sitetext.inline(line, root) for line in p["links"])
+    return (f'<article class="paper">\n<h2>{sitetext.inline(p["title"], root)}</h2>\n'
+            f'<p class="small">{sitetext.inline(p["status"], root)}</p>\n<p>{sitetext.inline(p["summary"], root)}</p>\n'
+            + (f'<p class="small">{links}</p>\n' if links else "") + "</article>\n")
 
 
-PAPERS_HTML = "".join(paper(p) for p in PAPERS)
+# Research on the home page is its room alone: its newest papers and a link to the Research page, which lists them all
 RESEARCH = "" if not PAPERS else f"""<div class="rooms">{room("research", "Research", note=one("research line"), cls="room research-room")}</div>
-<section class="research-papers" aria-labelledby="papers-h">
-<div class="split">
-<div class="stack">
-<h2 id="papers-h">Papers</h2>
-</div>
-<div class="stack papers">
-{PAPERS_HTML}</div>
-</div>
-</section>
 """
 
 FEATURED_BLOCK = "" if not FEATURED else f"""<div class="split" style="margin-top:clamp(32px,4vw,56px)">
@@ -735,9 +728,28 @@ for _a in sorted(FULL_ROOMS):
     (OUT / room_address(_a) / "index.html").write_text(
         page(f"{_title} | {NAME}", "../../", "writing", _body, url=_url, head=_ld,
              description=f"{_title}: essays and papers by {NAME}."), encoding="utf-8", newline="\n")
+# ---------------------------------------------------------------- the Research page: every paper, newest first
+if PAPERS:
+    _url = SITE_URL + "research/"
+    _body = f"""<article class="text room-page research-page">
+<p class="text-place small"><a href="../index.html#research">Home</a></p>
+<h1>Research</h1>
+<p class="small research-line">{one("research line", "../")}</p>
+<div class="stack papers room-texts">
+{"".join(paper(p, "../") for p in PAPERS)}</div>
+</article>
+"""
+    _ld = ld({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Research", "url": _url, "inLanguage": "en",
+              "hasPart": [{"@type": "ScholarlyArticle", "headline": t["meta"]["title"], "url": f"{SITE_URL}research/{t['slug']}/"}
+                          for t in TEXTS if t["folder"] == "research"]})
+    (OUT / "research").mkdir(parents=True, exist_ok=True)
+    (OUT / "research" / "index.html").write_text(
+        page(f"Research | {NAME}", "../", "research", _body, url=_url, head=_ld, description=f"Research: papers by {NAME}."),
+        encoding="utf-8", newline="\n")
 (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", encoding="utf-8", newline="\n")
 ADDRESSES = ([SITE_URL, SITE_URL + "atoms/", SITE_URL + "atoms/calculator/", SITE_URL + "plates.html"]
-             + [f"{SITE_URL}{t['folder']}/{t['slug']}/" for t in TEXTS] + [SITE_URL + room_address(a) for a in sorted(FULL_ROOMS)])
+             + [f"{SITE_URL}{t['folder']}/{t['slug']}/" for t in TEXTS] + [SITE_URL + room_address(a) for a in sorted(FULL_ROOMS)]
+             + ([SITE_URL + "research/"] if PAPERS else []))
 (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                  + "".join(f"<url><loc>{a}</loc></url>\n" for a in ADDRESSES) + "</urlset>\n", encoding="utf-8", newline="\n")
 (OUT / "CNAME").write_text("jakpotvin.com\n", newline="\n")

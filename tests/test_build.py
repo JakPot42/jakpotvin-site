@@ -342,7 +342,8 @@ def test_sitemap_robots_and_404():
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     assert locs[:len(PAGES)] == list(PAGES.values())  # the site's own pages, then each essay and paper
     assert sorted(locs[len(PAGES):]) == sorted([f"https://jakpotvin.com/{f}/" for f in TEXT_PAGES]  # and each full room's page
-                                              + [f"https://jakpotvin.com/rooms/{a[2:]}/" for a in full_rooms()])
+                                              + [f"https://jakpotvin.com/rooms/{a[2:]}/" for a in full_rooms()]
+                                              + ["https://jakpotvin.com/research/"])  # and the Research page
     robots = (SITE / "robots.txt").read_text(encoding="utf-8")
     assert "User-agent: *" in robots and "Sitemap: https://jakpotvin.com/sitemap.xml" in robots
     nf = (SITE / "404.html").read_text(encoding="utf-8")
@@ -394,13 +395,13 @@ def test_research_sits_between_the_rooms_and_projects():
     assert run_build().returncode == 0
     t = (SITE / "index.html").read_text(encoding="utf-8")
     r = t.index('<section class="room research-room" id="research"')
-    p = t.index('<section class="research-papers"')
-    assert t.index('<section id="writing"') < t.index('<section class="room" id="s-future"') < r < p < t.index('<section id="projects"')
+    assert t.index('<section id="writing"') < t.index('<section class="room" id="s-future"') < r < t.index('<section id="projects"')
+    assert "research-papers" not in t  # 7 Dec: the full list has a page of its own, research/
     screen = t[r:t.index("</section>", r)]
     assert '<h2 id="research-h">Research</h2>' in screen
     assert screen.index("research-h") < screen.index(f'<a class="orcid" href="{ORCID}" rel="me">')  # ORCID under the heading (and the newest papers)
-    research = t[p:t.index("</section>", p)]
-    assert "<h3>Predicting the adopted organisation before simulating it (Study 2A)</h3>" in research
+    research = research_page()
+    assert "<h2>Predicting the adopted organisation before simulating it (Study 2A)</h2>" in research
     assert "Preregistered November 2026 " + chr(0xB7) + " Paper in preparation" in research
     assert "Earlier work found that chemistries grown from lifeless conditions" in research
     assert "which is what a law has to do." in research
@@ -460,6 +461,7 @@ def test_research_stays_hidden_until_it_has_a_paper(tmp_path):
         for page in ("index.html", "plates.html", "atoms/index.html", "atoms/calculator/index.html"):
             t = (SITE / page).read_text(encoding="utf-8")
             assert 'id="research"' not in t and "#research" not in t and "research-papers" not in t, page
+        assert not (SITE / "research" / "index.html").exists()  # and no Research page
     finally:
         assert run_build().returncode == 0
 
@@ -667,14 +669,12 @@ def test_the_war_room_lists_its_essay():
 
 def test_papers_lists_the_three_texts_first():
     assert run_build().returncode == 0
-    t = (SITE / "index.html").read_text(encoding="utf-8")
-    p = t.index('<section class="research-papers"')
-    papers = t[p:t.index("</section>", p)]
+    papers = research_page()
     at = [papers.index(x) for x in ("Measuring Cognitive Hollowing:", "Measuring Siege Mentality in AI Systems:",
                                      "Labeling Claims by Kind of Support:", "Predicting the adopted organisation")]
     assert at == sorted(at)  # newest first; on the same day, the two proposals before the method note
     for slug in ("measuring-cognitive-hollowing", "measuring-siege-mentality-in-ai", "labeling-claims-by-kind-of-support"):
-        assert f'href="research/{slug}/"' in papers and f'href="research/{slug}/{slug}.pdf"' in papers, slug
+        assert f'href="../research/{slug}/"' in papers and f'href="../research/{slug}/{slug}.pdf"' in papers, slug
 
 
 def test_writing_note_says_more_are_coming():
@@ -757,8 +757,7 @@ def test_a_text_with_a_doi_shows_it_and_tells_google_scholar(tmp_path):
         assert meta(head, "name", "citation_doi") == doi
         assert f'"sameAs":["https://doi.org/{doi}"]' in head  # the article is the DOI's work
         home = (SITE / "index.html").read_text(encoding="utf-8")
-        p = home.index('<section class="research-papers"')
-        assert f"DOI: {link}" in home[p:home.index("</section>", p)]  # the Papers list links the DOI beside the PDF
+        assert f"DOI: {link}" in research_page()  # the Research page links the DOI beside the PDF
         r = home.index('id="s-philosophy"')
         room = home[r:home.index("</section>", r)]
         assert listed_in_room("s-philosophy", f"research/{slug}")  # listed in a second place
@@ -806,8 +805,7 @@ def test_the_philosophy_room_lists_universal_inquiry_from_research():
     r = t.index('id="s-philosophy"')
     room = t[r:t.index("</section>", r)]
     assert listed_in_room("s-philosophy", "research/universal-inquiry")  # one page, listed in two places
-    p = t.index('<section class="research-papers"')
-    assert 'href="research/universal-inquiry/"' in t[p:t.index("</section>", p)]
+    assert 'href="../research/universal-inquiry/"' in research_page()
 
 
 
@@ -835,6 +833,38 @@ def _six_texts(tmp_path, also):
 def room_of(t, anchor):
     r = t.index(f'id="{anchor}"')
     return t[r:t.index("</section>", r)]
+
+
+def research_page():
+    """The Research page, research/index.html: every paper, newest first."""
+    return (SITE / "research" / "index.html").read_text(encoding="utf-8")
+
+
+def test_research_has_a_page_with_every_paper():  # 7 Dec: the list left the home page for a page of its own
+    assert run_build().returncode == 0
+    page = SITE / "research" / "index.html"
+    t = page.read_text(encoding="utf-8")
+    body = t[t.index('<article class="text room-page research-page">'):t.rindex("</article>")]
+    assert "<h1>Research</h1>" in body and '<a href="../index.html#research">Home</a>' in body
+    assert f'<a class="orcid" href="{ORCID}" rel="me">' in body  # the ORCID line under the heading
+    papers = sorted(src.stem for src in (ROOT / "texts").glob("*.md") if header(src.stem, "place") == "research")
+    papers.sort(key=lambda s: header(s, "kind").startswith("Method note"))  # as the build orders them
+    papers.sort(key=lambda s: header(s, "published"), reverse=True)
+    assert re.findall(r'<h2><a href="([^"]+)">', body) == [f"../research/{s}/" for s in papers]  # newest first
+    assert "<h2>Predicting the adopted organisation before simulating it (Study 2A)</h2>" in body  # which has no page
+    assert body.count('<article class="paper">') == len(papers) + 1
+    head = t[:t.index("</head>")]
+    assert '<link rel="canonical" href="https://jakpotvin.com/research/">' in head
+    assert "<title>Research | Jak Potvin</title>" in head
+    assert meta(head, "name", "description") == "Research: papers by Jak Potvin."
+    for ref in re.findall(r'(?:href|src)="([^"]+)"', t):  # every link on it resolves
+        if ref.startswith(("https://", "http://", "mailto:", "#")):
+            continue
+        path = ref.split("#")[0].split("?")[0]
+        target = page.parent / path
+        assert (target / "index.html" if path.endswith("/") else target).exists(), ref
+    locs = re.findall(r"<loc>([^<]+)</loc>", (SITE / "sitemap.xml").read_text(encoding="utf-8"))
+    assert "https://jakpotvin.com/research/" in locs
 
 
 def listed_in_room(anchor, address):
@@ -911,9 +941,8 @@ def test_research_lists_its_three_newest_papers_then_all_of_them_below():  # 30 
     papers.sort(key=lambda s: header(s, "kind").startswith("Method note"))  # as the build orders them
     papers.sort(key=lambda s: header(s, "published"), reverse=True)
     assert re.findall(r'<li><a href="([^"]+)">', screen) == [f"research/{s}/" for s in papers[:3]]
-    p = t.index('<section class="research-papers"')
-    n = t[p:t.index("</section>", p)].count('<article class="paper">')  # every paper in the list below, Study 2A too
-    assert f'<a class="room-more" href="#papers-h">All {n} papers' in screen
+    n = research_page().count('<article class="paper">')  # every paper on the Research page, Study 2A too
+    assert f'<a class="room-more" href="research/">All {n} papers' in screen
     assert screen.index('class="room-more"') < screen.index(f'<p class="room-line">ORCID: <a class="orcid" href="{ORCID}" rel="me">')
 
 

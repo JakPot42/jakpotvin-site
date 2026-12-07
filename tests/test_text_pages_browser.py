@@ -24,7 +24,7 @@ ROOM_PAGES = [f"rooms/{a[2:]}/index.html" for a, n in sorted(collections.Counter
 SMALL = dict(width=320, height=640, mobile=True)
 
 
-@pytest.mark.parametrize("path", PAGES + ROOM_PAGES)
+@pytest.mark.parametrize("path", PAGES + ROOM_PAGES + ["research/index.html"])  # and the Research page
 def test_text_pages_fit_a_small_phone(browser, site, path):  # Review Focus 1: long DOIs, wide tables
     page = browser.open(site.url(path), **SMALL)
     page.wait(0.3)
