@@ -418,6 +418,15 @@ def test_the_war_room_takes_in_strategy():
     assert "War and defense" not in t  # the old name, in no heading and in no painting's caption data
 
 
+def test_the_politics_room_takes_in_law():  # 7 Dec: Jak asked to add law to political science
+    assert run_build().returncode == 0
+    t = (SITE / "index.html").read_text(encoding="utf-8")
+    assert '<h2 id="s-politics-h">Political science and law</h2>' in t  # the same room and address, a wider name
+    assert "Political science" not in t.replace("Political science and law", "")  # the old name nowhere, paintings too
+    edits = (SITE / "essays" / "how-edits-persuade" / "index.html").read_text(encoding="utf-8")
+    assert '<a href="../../index.html#s-politics">Political science and law</a>' in edits  # an essay's place line
+
+
 def test_research_opens_with_the_air_pump_like_a_room():
     assert run_build().returncode == 0
     t = (SITE / "index.html").read_text(encoding="utf-8")
