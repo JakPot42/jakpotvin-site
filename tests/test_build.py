@@ -159,7 +159,8 @@ def test_picture_credits_page_keeps_every_credit():
     raw = (SITE / "plates.html").read_text(encoding="utf-8")
     assert re.search(r"<h1[^>]*>Picture credits</h1>", raw) and "<title>Picture credits | Jak Potvin</title>" in raw
     for needed in ("Photograph by Stefan Schäfer, Lich, licensed CC BY-SA 4.0", "Photograph by Mark D, licensed CC BY-SA 2.0",
-                   "Jacques-Louis David, The Death of Socrates, 1787", "The top layer of a silicon crystal, drawn for this site.",
+                   "Rembrandt van Rijn, Aristotle with a Bust of Homer, 1653", "The top layer of a silicon crystal, drawn for this site.",
+                   "Gerard ter Borch, The Ratification of the Treaty of Münster, 1648. The National Gallery, London.",
                    "Rembrandt van Rijn, The Anatomy Lesson of Dr Nicolaes Tulp, 1632", "Francisco Goya, The Madhouse"):
         assert needed in credits, needed
 
@@ -167,10 +168,10 @@ def test_picture_credits_page_keeps_every_credit():
 # ---------------------------------------------------------------- the paintings Jak chose (26 November 2026)
 
 ROOM_PAINTINGS = {  # old, middle, modern, by the date of what each shows
-    "s-philosophy": ["death-of-socrates.jpg", "botticelli-augustine.jpg", "wanderer-sea-of-fog.jpg"],
+    "s-philosophy": ["rembrandt-aristotle.jpg", "botticelli-augustine.jpg", "wanderer-sea-of-fog.jpg"],  # 7 Dec: Aristotle for Socrates
     "s-psychology": ["bosch-cure-of-folly.jpg", "goya-madhouse.jpg", "freud-halberstadt.jpg"],
     "s-sociology": ["bruegel-harvesters.jpg", "seurat-grande-jatte.jpg", "shibuya-crossing.jpg"],
-    "s-politics": ["death-of-caesar.jpg", "magna-carta.jpg", "berlin-wall-1989.jpg"],
+    "s-politics": ["death-of-caesar.jpg", "magna-carta.jpg", "ter-borch-munster.jpg"],  # 7 Dec: Westphalia for the Wall
     "s-economics": ["massys-moneylender.jpg", "adam-smith-statue.jpg", "ford-assembly-line.jpg"],
     "s-warfare": ["alexander-mosaic.jpg", "napoleon-alps.jpg", "iwo-jima.jpg"],
     "s-physics": ["alchemist-full.jpg", "faraday-lecture.jpg", "atlas-detector.jpg"],
@@ -201,7 +202,7 @@ BANNER_CREDITS = [
     "The Super Heavy booster caught by the launch tower on Starship's fifth flight test, Starbase, Texas, 13 October 2024. Photograph by Steve Jurvetson, licensed CC BY 2.0."]
 TAKEN_OUT = ["school-of-athens.jpg", "charcot-salpetriere.jpg", "coronation-charlemagne.jpg", "iron-rolling-mill.jpg",
              "newton-romney.jpg", "first-flight.jpg", "earthrise.jpg", "caesar-coustou.jpg", "alchemist-phosphorus.jpg",
-             "vitruvian-man.jpg", "goya-sleep-of-reason.jpg"]
+             "vitruvian-man.jpg", "goya-sleep-of-reason.jpg", "death-of-socrates.jpg", "berlin-wall-1989.jpg"]
 ROOM_SECTION = re.compile(r'<section class="room" id="([^"]+)".*?</section>', re.S)
 
 
