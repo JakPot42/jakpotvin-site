@@ -17,3 +17,5 @@ Y*=Y∗
 # A real dash and a real hyphen at the end of a line, which pdftotext leaves split or joins up:
 82– 99%).=82–99%).
 attempt-byattempt=attempt-by-attempt
+# The site prints no long dashes (tests/test_build.py), so the page writes the PDF's en dashes as hyphens:
+–=-

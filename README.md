@@ -110,7 +110,7 @@ A plate whose image file is missing is skipped, not an error.
 
 ## Before launch
 
-- Links for the bottleneck map and mechdb, both currently "Coming soon".
+- A link for the bottleneck map, currently "Coming soon".
 - On launch day, recheck the facts about other people's work against their sources: on the atoms page, that the three preprints are from CBN Nano Technologies, that none is peer reviewed, and that none has been repeated by a second lab.
 
 ## Rules for this site
