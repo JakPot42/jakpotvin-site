@@ -1,0 +1,19 @@
+# Differences meant between this paper's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# The front matter: the page prints the name, ORCID, DOI and version lines in its own order and form.
+Working paper, version 1, December 2026. Not peer reviewed. DOI: 10.5281/zenodo.25271360. Author: Jak Potvin (independent), ORCID https://orcid.org/0009-0000-1700-0435. => Jak Potvin ORCID: https://orcid.org/0009-0000-1700-0435 DOI: https://doi.org/10.5281/zenodo.25271360 Working paper, version 1, December 2026. Not peer reviewed.
+# The five display equations: pdftotext reads each fraction as numerator then denominator, with no fraction bar;
+# the page writes each on one line with a slash and brackets.
+s = p ( 1 − fδ ) 1− ( 1−p ) dr => s = p(1 − fδ) / [1 − (1 − p)dr]
+ε = 1−s = ( 1−p ) ( 1−dr ) +pfδ 1− ( 1−p ) dr => ε = 1 − s = [(1 − p)(1 − dr) + pfδ] / [1 − (1 − p)dr]
+ε ≤ ε * = 1−Y * 1/N ≈ − ln Y * N => ε ≤ ε∗ = 1 − Y∗1/N ≈ −ln Y∗ / N
+dr ≥ ( 1−p ) −ε * ( 1 − p ) ( 1 − ε* ) => dr ≥ [(1 − p) − ε∗] / [(1 − p)(1 − ε∗)]
+T = ta + ti + [ pf + ( 1 − p ) d ] tr 1− ( 1−p ) dr => T = [ta + ti + (pf + (1 − p)d)tr] / [1 − (1 − p)dr]
+# Powers the PDF writes with a caret and the page sets as superscripts:
+p^N=pN
+s^N=sN
+"Reliability^#Reactions="Reliability#Reactions
+# The page writes the target-yield star as the asterisk operator, because a bare * is a mark in the page's source:
+Y*=Y∗
+# A real dash and a real hyphen at the end of a line, which pdftotext leaves split or joins up:
+82– 99%).=82–99%).
+attempt-byattempt=attempt-by-attempt
