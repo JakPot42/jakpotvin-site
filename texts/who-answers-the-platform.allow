@@ -1,0 +1,66 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+Hebrewlanguage account=Hebrew-language account
+decisionmakers, because=decision-makers, because
+Englishlanguage=English-language
+No. 22555)=No. 22-555)
+# Hyphens in addresses that fall at the end of a line, which pdftotext joins up:
+pachecodevolve=pacheco-devolve
+ugandagears=uganda-gears
+postingto-facebook=posting-to-facebook
+accountsfollowing=accounts-following
+suspends-newaccount=suspends-new-account
+c7d0046e2d8a=c7d0046e-2d8a
+metaapologises=meta-apologises
+javier-mileihoras=javier-milei-horas
+javiermilei-x=javier-milei-x
+markzuckerberg=mark-zuckerberg
+bolsonarobids=bolsonaro-bids
+internetfreedom=internet-freedom
+commissionlaunches=commission-launches
+liftingban/=lifting-ban/
+regimende-venezuela=regimen-de-venezuela
+trumpban-1.4455811=trump-ban-1.4455811
+knightinstitute=knight-institute
+facebookaccount=facebook-account
+barram-mpque=barram-mp-que
+shut-downsocial=shut-down-social
+trump-signsexecutive=trump-signs-executive
+tweetsabout=tweets-about
+pay-245-million=pay-24-5-million
+twitterpermanent=twitter-permanent
+myanmar-militaryaccounts=myanmar-military-accounts
+says-thesocial=says-the-social
+chatbotfor-hate=chatbot-for-hate
+cambodialeader=cambodia-leader
+merkelcondemns=merkel-condemns
+# Addresses the PDF breaks at the end of a line or a page, where pdftotext puts a space (in two of them also after
+# each hyphen, and joins up a hyphen at the end of a line):
+https://www.click2houston.co m/tech/2024/02/26/mexican- president- slams- youtube- for- taking- down- his- video- thatshared-a=https://www.click2houston.com/tech/2024/02/26/mexican-president-slams-youtube-for-taking-down-his-video-that-shared-a
+https: //www.nbcnews.com/tech/tech- news/meta- agrees- pay- 25- million- settle- trump- lawsuitrcna189918=https://www.nbcnews.com/tech/tech-news/meta-agrees-pay-25-million-settle-trump-lawsuit-rcna189918
+https: //www.axios.com/wicker=https://www.axios.com/wicker
+https: //www.axios.com/2021/01/01=https://www.axios.com/2021/01/01
+https://www.axio s.com=https://www.axios.com
+https: //doi.org/10.1177=https://doi.org/10.1177
+https://www.cbsnews. com=https://www.cbsnews.com
+https: //tecunningham=https://tecunningham
+https://www.thedailystar .net=https://www.thedailystar.net
+https://ww w.dawn.com=https://www.dawn.com
+https://www. engadget.com=https://www.engadget.com
+https: //fortune.com/2021=https://fortune.com/2021
+malaysia-pr ime-minister=malaysia-prime-minister
+https://freedomhouse.org/country /uganda=https://freedomhouse.org/country/uganda
+articleP DFs=articlePDFs
+https: //www.irishtimes.com=https://www.irishtimes.com
+10.5553/EE YHR=10.5553/EEYHR
+https: //www.lightreading.com=https://www.lightreading.com
+download/23 7700734.pdf=download/237700734.pdf
+article/04 /23/2025=article/04/23/2025
+social-media- accounts=social-media-accounts
+article/d eplatforming=article/deplatforming
+https://doi. org/10.25820=https://doi.org/10.25820
+S1537592724002 846=S1537592724002846
+https://ww w.texastribune.org=https://www.texastribune.org
+https://blog .x.com=https://blog.x.com
+democr acy=democracy

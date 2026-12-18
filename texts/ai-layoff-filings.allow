@@ -1,0 +1,26 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW (OLD => NEW when either side holds an equals sign).
+# Table 1's header cells "Company-years" and "AI-named", broken at their hyphens, which pdftotext reads across the columns:
+Company- AI- years named=Company-years AI-named
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+nomention=no-mention
+AInamed share=AI-named share
+# A word split at the end of page 6, which pdftotext leaves split:
+soft- ware=software
+# The last reference's address, broken across pages 12 and 13; pdftotext reads page 13's running header version line
+# after the address's second half, instead of at the top of the page (so it is not dropped as a header):
+https://fortune.com/2026/02/ 02/ai-labor-market-yale-budget-lab-ai-washing/ Version 1.0, December 2026=https://fortune.com/2026/02/02/ai-labor-market-yale-budget-lab-ai-washing/
+# Addresses the PDF breaks at the end of a line or a page (pdftotext joins up a hyphen at a line end, or adds a space):
+https://news.bloomberglaw.com/daily-labor-report/ai-related-layoffs-test-new-yorksability-to-track-job-losses=https://news.bloomberglaw.com/daily-labor-report/ai-related-layoffs-test-new-yorks-ability-to-track-job-losses
+https: //natlawreview.com/article/california- amends- calwarn- act- require- ai- and- automationdisclosures-layoff-notices=https://natlawreview.com/article/california-amends-calwarn-act-require-ai-and-automation-disclosures-layoff-notices
+https://www.challengergray.com /blog/category/job-cuts/=https://www.challengergray.com/blog/category/job-cuts/
+https://www.ebglaw.com/workforce-bulletin/connecticutjoins-growing-number-of-states-regulating-workplace-ai-and-mandating-notice-for-certainai-uses-as-well-as-imposing-new-disclosure-requirements-for-certain-reductions-in-force=https://www.ebglaw.com/workforce-bulletin/connecticut-joins-growing-number-of-states-regulating-workplace-ai-and-mandating-notice-for-certain-ai-uses-as-well-as-imposing-new-disclosure-requirements-for-certain-reductions-in-force
+https://fourweekmba.com/ai-12-firms-named-ai-in-layoff-filings-chargesrun-up-to-1-6b/=https://fourweekmba.com/ai-12-firms-named-ai-in-layoff-filings-charges-run-up-to-1-6b/
+https://www.businesswire.com/news/home/2 0260113384393/en/Forrester-AI-Led-Job-Disruption-Will-Escalate-While-Fears-Of-A-JobApocalypse-Are-Overstated=https://www.businesswire.com/news/home/20260113384393/en/Forrester-AI-Led-Job-Disruption-Will-Escalate-While-Fears-Of-A-Job-Apocalypse-Are-Overstated
+https://www.gallup.com/workplace/711 287/workers-continue-report-downsizing.aspx=https://www.gallup.com/workplace/711287/workers-continue-report-downsizing.aspx
+https://www.hrdive.com /news/companies-hiring-and-firing-2026/809286/=https://www.hrdive.com/news/companies-hiring-and-firing-2026/809286/
+https://natlawreview.com/article/new-york-warn-act-noai-related-layoffs-reported-first-year-adding-ai-related=https://natlawreview.com/article/new-york-warn-act-no-ai-related-layoffs-reported-first-year-adding-ai-related
+https://papers.ssrn.com/sol3/papers.cfm?abstract_id=65 23802 => https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6523802
+https://fortune.com/2026/01/07/ai-layoffs-convenient-corporate-fiction-true-falseoxford-economics-productivity/=https://fortune.com/2026/01/07/ai-layoffs-convenient-corporate-fiction-true-false-oxford-economics-productivity/
+https://www.se c.gov/newsroom/press-releases/2024-36=https://www.sec.gov/newsroom/press-releases/2024-36
+https://arxiv.org/ab s/2604.16367=https://arxiv.org/abs/2604.16367

@@ -9,7 +9,8 @@ Text, in blocks separated by a blank line:
   | a | b |             a table: a header row, then |---|---|, then one row per line, the same number of cells in each
   ![alt](file.png)      a figure: a picture beside the source (alt describes it), then its caption on the next lines
   anything else         a paragraph; its lines are joined with a space
-Inside a block: **bold**, *italic*, ~subscript~, ^superscript^, [words](/address/) for a page of this site,
+Inside a block: **bold**, *italic*, ~subscript~, ^superscript^, \\* for an asterisk the PDF prints,
+[words](/address/) for a page of this site,
 [words](https://...), and a bare https://... address, which becomes a link to itself.
 Anything else (a deeper heading, a quote, an HTML tag, a code fence, an unclosed mark, a ragged table) stops the build
 with its line number, so nothing in a source is dropped without a word."""
@@ -24,7 +25,7 @@ class TextError(ValueError):
     """A problem in a source file; the message starts with 'line N:'."""
 
 
-_MARK = re.compile(r"\*\*(.+?)\*\*|\*([^*]+?)\*|~([^~\s][^~]*?)~|\^([^^\s][^^]*?)\^|\[([^\[\]]+)\]\(([^()\s]+)\)"
+_MARK = re.compile(r"(\\\*)|\*\*(.+?)\*\*|\*([^*]+?)\*|~([^~\s][^~]*?)~|\^([^^\s][^^]*?)\^|\[([^\[\]]+)\]\(([^()\s]+)\)"
                    r"|(https?://[^\s<>]+)")
 _TRAIL = ".,;:"
 
@@ -38,27 +39,30 @@ def _url(addr):
 
 
 def inline(s, root):
-    """One line of text as HTML: escaped, with bold, italic and links. A stray * is a mistake, not text."""
+    """One line of text as HTML: escaped, with bold, italic and links. A stray * is a mistake, not text; an asterisk
+    the PDF prints (a table's note mark) is written \\*."""
     out, pos = [], 0
     for m in _MARK.finditer(s):
         out.append(_plain(s[pos:m.start()]))
         if m.group(1) is not None:
-            out.append(f"<strong>{inline(m.group(1), root)}</strong>")
+            out.append("*")
         elif m.group(2) is not None:
-            out.append(f"<em>{inline(m.group(2), root)}</em>")
+            out.append(f"<strong>{inline(m.group(2), root)}</strong>")
         elif m.group(3) is not None:
-            out.append(f"<sub>{inline(m.group(3), root)}</sub>")
+            out.append(f"<em>{inline(m.group(3), root)}</em>")
         elif m.group(4) is not None:
-            out.append(f"<sup>{inline(m.group(4), root)}</sup>")
+            out.append(f"<sub>{inline(m.group(4), root)}</sub>")
         elif m.group(5) is not None:
-            addr = m.group(6)
+            out.append(f"<sup>{inline(m.group(5), root)}</sup>")
+        elif m.group(6) is not None:
+            addr = m.group(7)
             if addr.startswith("/"):
                 addr = root + addr[1:]
             elif not addr.startswith("https://"):
                 raise ValueError(f"a link must go to /a/page/ of this site or to https://: {addr}")
-            out.append(f'<a href="{html.escape(addr, quote=True)}">{inline(m.group(5), root)}</a>')
+            out.append(f'<a href="{html.escape(addr, quote=True)}">{inline(m.group(6), root)}</a>')
         else:
-            addr, tail = _url(m.group(7))
+            addr, tail = _url(m.group(8))
             out.append(f'<a href="{html.escape(addr, quote=True)}">{html.escape(addr, quote=False)}</a>{html.escape(tail, quote=False)}')
         pos = m.end()
     out.append(_plain(s[pos:]))
