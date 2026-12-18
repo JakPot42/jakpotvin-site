@@ -1,0 +1,23 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+randompairing=random-pairing
+randommatching=random-matching
+20142024=2014-2024
+19721983=1972-1983
+19722024=1972-2024
+# A word split at the end of a line, which pdftotext leaves split:
+hus- bands=husbands
+# Addresses the PDF breaks at the end of a line (the last four at a real hyphen, which pdftotext drops):
+https://doi. org/10.3917/popu.1504.0705=https://doi.org/10.3917/popu.1504.0705
+https://www.nber.o rg/papers/w35179=https://www.nber.org/papers/w35179
+https://acad emic.oup.com/esr/article/36/3/351/5688045=https://academic.oup.com/esr/article/36/3/351/5688045
+https://ideas.repec.org/ a/spr/eurpop/v33y2017i4d10.1007_s10680-016-9407-z.html=https://ideas.repec.org/a/spr/eurpop/v33y2017i4d10.1007_s10680-016-9407-z.html
+https://doi.org/10.1 371/journal.pone.0127806=https://doi.org/10.1371/journal.pone.0127806
+https://doi.or g/10.15195/v3.a43=https://doi.org/10.15195/v3.a43
+https://doi.org/10.1177/0003 122414539682=https://doi.org/10.1177/0003122414539682
+https://gss.norc.org/content/dam/gss/get-documentation/pdf/reports/ methodological-reports/MR035.pdf=https://gss.norc.org/content/dam/gss/get-documentation/pdf/reports/methodological-reports/MR035.pdf
+https://doi.org/10.111 1/padr.12643=https://doi.org/10.1111/padr.12643
+https://doi.org/10.1215/0070337011558914=https://doi.org/10.1215/00703370-11558914
+https://www.census.gov/library/working-papers/2018/demo/SEHSDWP2018-20.html=https://www.census.gov/library/working-papers/2018/demo/SEHSD-WP2018-20.html
+https://csss.uw.edu/files/workingpapers/2005/wp53.pdf=https://csss.uw.edu/files/working-papers/2005/wp53.pdf

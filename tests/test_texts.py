@@ -88,6 +88,14 @@ def test_superscript_marks():  # an exponent, as the PDF sets it raised
     assert inline("*e*^−*kt*^ and 10^9^", "") == "<em>e</em><sup>−<em>kt</em></sup> and 10<sup>9</sup>"
 
 
+def test_a_backslash_asterisk_is_a_printed_asterisk():  # a table's note mark, as Who Marries Up? prints it
+    assert inline(r"relative education\*", "") == "relative education*"
+    assert inline(r"\* These values depend on *who* answered.", "") == "* These values depend on <em>who</em> answered."
+    assert inline(r"**Table 2.** \*", "") == "<strong>Table 2.</strong> *"
+    with pytest.raises(ValueError):
+        inline("a stray * still stops the build", "")
+
+
 def test_a_figure_is_a_picture_beside_the_source_with_its_caption():
     _, body = parse(HEAD + "![A diagram of the modules](universal-inquiry-figure-1.png)\nFigure 1: The *architecture*,\nversion 0.4.\n")
     assert body == ('<figure><a href="universal-inquiry-figure-1.png"><img src="universal-inquiry-figure-1.png" '

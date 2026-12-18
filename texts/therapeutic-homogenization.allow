@@ -1,0 +1,23 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+metaanalysis=meta-analysis
+mentalhealth=mental-health
+individualparticipant=individual-participant
+attentiondeficit/hyperactivity=attention-deficit/hyperactivity
+smartphonebased=smartphone-based
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10.1111/j.2044-8317.1988.tb0090 1.x=https://doi.org/10.1111/j.2044-8317.1988.tb00901.x
+https://doi.org/10.1016/j.jad.2026.1 22173=https://doi.org/10.1016/j.jad.2026.122173
+https://www.cdc.gov/nchs/product s/databriefs/db377.htm=https://www.cdc.gov/nchs/products/databriefs/db377.htm
+https://philarchive.org/rec/ CHARWN=https://philarchive.org/rec/CHARWN
+https: //doi.org/10.1093/ijnp/pyaf025=https://doi.org/10.1093/ijnp/pyaf025
+https://doi.org/10 .1038/s41386-023-01653-w=https://doi.org/10.1038/s41386-023-01653-w
+https: //doi.org/10.1037/pspp0000610=https://doi.org/10.1037/pspp0000610
+https://doi.org/10.103 8/s41586-022-04492-9=https://doi.org/10.1038/s41586-022-04492-9
+https://doi.org/10.5281/zenodo .25365649=https://doi.org/10.5281/zenodo.25365649
+https: //doi.org/10.1037/bul0000088=https://doi.org/10.1037/bul0000088
+https://supp.apa.org/psycarticles/ supplemental/bul0000088/bul0000088_supp.html=https://supp.apa.org/psycarticles/supplemental/bul0000088/bul0000088_supp.html
+https://doi.or g/10.1038/s41593-023-01404-6=https://doi.org/10.1038/s41593-023-01404-6
+https://shop.elsevier.com/books/z- score-neurofeedback/thatcher/978-0-12-801291-8=https://shop.elsevier.com/books/z-score-neurofeedback/thatcher/978-0-12-801291-8
+https://www.appliedneuroscience.co m/PDFs/Z_score_Technical_Details.pdf=https://www.appliedneuroscience.com/PDFs/Z_score_Technical_Details.pdf

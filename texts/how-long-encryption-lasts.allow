@@ -1,0 +1,31 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+publickey=public-key
+the 25and 50-year columns=the 25- and 50-year columns
+postquantum=post-quantum
+onein-five=one-in-five
+# A word split at the end of a page, which pdftotext leaves split:
+GSM En- crypted=GSM Encrypted
+# Addresses the PDF breaks at the end of a line or a page:
+https://isg.rhul.ac. uk/tls/=https://isg.rhul.ac.uk/tls/
+https://valerieaurora.org/hash .html=https://valerieaurora.org/hash.html
+https://radar.cloudflare.com/e xplorer=https://radar.cloudflare.com/explorer
+https://gallium.inria. fr/~doligez/ssl/=https://gallium.inria.fr/~doligez/ssl/
+https://www.gesetze- im-internet.de/hgb/__257.html=https://www.gesetze-im-internet.de/hgb/__257.html
+https: //globalriskinstitute.org=https://globalriskinstitute.org
+# Table 3 runs onto page 7 and repeats its header there. pdftotext reads that repeat in among the first cells and
+# closes up "L = 5" (as below), so the check does not drop it as a repeat; these lines drop it (OLD => NEW where a
+# side holds an equals sign):
+Traffic sent in 2024 (mean of months)=2024 (mean of months)
+Planned, L=5 0.103 => 0.103
+Planned, L = 10 0.291 => 0.291
+Planned, L = 25 0.596 => 0.596
+Table, L =5 0.068 => 0.068
+Table, L = 10 0.281 => 0.281
+Table, L = 25 0.702 => 0.702
+Table, L = 50 0.751 => 0.751
+# Table 3's header "L = 5", spaced in the PDF as L = 10 is, which pdftotext closes up (OLD => NEW, as both sides hold
+# an equals sign):
+Planned, L=5 => Planned, L = 5
+Table, L =5 => Table, L = 5

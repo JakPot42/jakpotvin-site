@@ -1,0 +1,14 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+Sixtythree=Sixty-three
+# Words split at the end of a line, which pdftotext leaves split:
+Mc- Gaughey=McGaughey
+re- versed;=reversed;
+# Addresses the PDF breaks at the end of a line (the first at a real hyphen, which pdftotext drops):
+https://hls.harvard.edu/bibliography/nationalsecurity-and-the-new-command-economy=https://hls.harvard.edu/bibliography/national-security-and-the-new-command-economy
+https://doi.org/10.117 7/13540661241260653=https://doi.org/10.1177/13540661241260653
+https://scho larship.law.upenn.edu/faculty_scholarship/467=https://scholarship.law.upenn.edu/faculty_scholarship/467
+https://doi.org/10 .1017/9781009775632=https://doi.org/10.1017/9781009775632
+https://then etworkstate.com=https://thenetworkstate.com
+https://api.worldbank.org/v2/sources/3/i ndicators=https://api.worldbank.org/v2/sources/3/indicators

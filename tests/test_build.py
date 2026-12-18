@@ -426,7 +426,9 @@ def test_the_politics_room_takes_in_law():  # 7 Dec: Jak asked to add law to pol
     assert '<h2 id="s-politics-h">Political science and law</h2>' in t  # the same room and address, a wider name
     assert "Political science" not in t.replace("Political science and law", "")  # the old name nowhere, paintings too
     edits = (SITE / "essays" / "how-edits-persuade" / "index.html").read_text(encoding="utf-8")
-    assert '<a href="../../index.html#s-politics">Political science and law</a>' in edits  # an essay's place line
+    # an essay's place line takes the name too; it links to the room, or to the room's page once the room is full
+    assert re.search(r'<p class="text-place small" data-added><a href="\.\./\.\./(index\.html#s-politics|rooms/politics/)">'
+                     r'Political science and law</a></p>', edits)
 
 
 def test_research_opens_with_the_air_pump_like_a_room():

@@ -1,0 +1,22 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+titleand-abstract=title-and-abstract
+small-tomoderate=small-to-moderate
+normguided=norm-guided
+decisionmaking=decision-making
+# A real hyphen at the end of a page, which pdftotext leaves apart from the next word:
+within- participant=within-participant
+# Words split at the end of a page, which pdftotext leaves split:
+con- firms=confirms
+modu- lating=modulating
+# Addresses the PDF breaks at the end of a line, where pdftotext puts a space:
+https://doi.org/10.1016/j.ne uropsychologia.2022.108267=https://doi.org/10.1016/j.neuropsychologia.2022.108267
+https://doi. org/10.1126/science.1062872=https://doi.org/10.1126/science.1062872
+https://doi.org/10 .1016/j.neuron.2004.09.027=https://doi.org/10.1016/j.neuron.2004.09.027
+https: //doi.org/10.1016/j.clinph.2013.04.070=https://doi.org/10.1016/j.clinph.2013.04.070
+https://doi.org/10 .5281/zenodo.25365643=https://doi.org/10.5281/zenodo.25365643
+https://doi.org/10.375 8/s13415-018-00664-1=https://doi.org/10.3758/s13415-018-00664-1
+https://doi.org/10.1177/21677026 211009508=https://doi.org/10.1177/21677026211009508
+https://doi.org/ 10.70675/d8d7496fzbb89z4787z8d0ez00cadda8f6da=https://doi.org/10.70675/d8d7496fzbb89z4787z8d0ez00cadda8f6da
+https://doi.org/10.3389/fnins.2018 .00193=https://doi.org/10.3389/fnins.2018.00193

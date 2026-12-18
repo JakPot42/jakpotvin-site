@@ -1,0 +1,26 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# The site prints the DOI line as a full address (https://doi.org/...) where this PDF prints it bare:
+DOI: 10.5281/zenodo.25365653=DOI: https://doi.org/10.5281/zenodo.25365653
+# Table 2's header row, which the PDF prints once more at the top of page 9, above the table's caption; the page shows it
+# once, in the table:
+With both supplements, With both supplements, first coding of B for the 10 Test Planned search only blind recoding of B planned samples Table 2. Planned tests.=Table 2. Planned tests.
+# Real hyphens that fall at the end of a line, which pdftotext joins up:
+moralincompetent=moral-incompetent
+selfinterest=self-interest
+highmobility=high-mobility
+# Words split at the end of a line in a list item and in a table cell, which pdftotext leaves split:
+out- comes=outcomes
+recom- mend=recommend
+# Addresses the PDF breaks at the end of a line or a page:
+https://doi.org/10 .1007/s11127-017-0452-x=https://doi.org/10.1007/s11127-017-0452-x
+https://doi.org/ 10.1017/S175577392400016X=https://doi.org/10.1017/S175577392400016X
+https://doi.org/10.3389/fpsyg.20 21.769487=https://doi.org/10.3389/fpsyg.2021.769487
+https://doi.org/ 10.3389/fpsyg.2022.923329=https://doi.org/10.3389/fpsyg.2022.923329
+https://doi.org/10 .1037/a0034726=https://doi.org/10.1037/a0034726
+https://doi.org/10.1016/j.electstud.2013.05. 007=https://doi.org/10.1016/j.electstud.2013.05.007
+https: //doi.org/10.1080/03003930.2016.1154847=https://doi.org/10.1080/03003930.2016.1154847
+https://podcasts.apple.com/u s/podcast/md-meets/id1843043635=https://podcasts.apple.com/us/podcast/md-meets/id1843043635
+https: //doi.org/10.1002/ejsp.2269=https://doi.org/10.1002/ejsp.2269
+https://doi.org/10.1177/0032321719 868210=https://doi.org/10.1177/0032321719868210
+https://doi.org/10.5129/0010 41513X13815259182857=https://doi.org/10.5129/001041513X13815259182857
