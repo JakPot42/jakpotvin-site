@@ -19,7 +19,7 @@ I write about ideas, faith, the mind, society, power, money, war, matter, life, 
 
 # The paragraph about you, under the tagline.
 [bio]
-I’m based in Rhode Island. I design software: more than eighty projects across defense, space, energy, law, medicine and AI, from satellite trackers and grid monitors to a gene-drive simulator and a framework for red-teaming AI models.
+I’m based in Rhode Island. I’m building Pratzen, software that works out what a rule requires on the date you ask about, and shows the source. I design software: more than eighty projects across defense, space, energy, law, medicine and AI, from satellite trackers and grid monitors to a gene-drive simulator and a framework for red-teaming AI models.
 
 # The quick links on the first screen, shown on phones. One link per line.
 [first screen links]
