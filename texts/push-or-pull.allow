@@ -1,0 +1,27 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens at the end of a line, which pdftotext joins up, and words it leaves split at the end of a line or a page:
+postsecondary=post-secondary
+nontertiary=non-tertiary
+than fulltime workers=than full-time workers
+the fulltime and=the full-time and
+AIlayoffs=AI-layoffs
+19722024=1972-2024
+# Addresses the PDF breaks at the end of a line or a page (pdftotext joins up a hyphen there, or adds a space):
+https://econ.la.psu.edu/wp-content/uploads/sites/5/2023/05/leisureluxuriesfeb212018_upd ated.pdf=https://econ.la.psu.edu/wp-content/uploads/sites/5/2023/05/leisureluxuriesfeb212018_updated.pdf
+https://digitaleconomy.stanford.edu/publ ications/canaries-in-the-coal-mine/=https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/
+https: //doi.org/10.1093/jeea/jvx028=https://doi.org/10.1093/jeea/jvx028
+https://www.eurofound.europa.eu/en/publications/2016/exploring-diversityneets=https://www.eurofound.europa.eu/en/publications/2016/exploring-diversity-neets
+https://wol.iza.org/opinions/are-graduatejobs-disappearing=https://wol.iza.org/opinions/are-graduate-jobs-disappearing
+https://acf.gov/opre/report/benefits-last-longterm-impact-and-cost-benefit-findings-year-up=https://acf.gov/opre/report/benefits-last-long-term-impact-and-cost-benefit-findings-year-up
+https://ifs.org.uk/sites/default/files/202605/IFS-Report-Why-has-the-NEET-rate-risen-Understanding-trends-and-drivers-usingadministrative-data.pdf=https://ifs.org.uk/sites/default/files/2026-05/IFS-Report-Why-has-the-NEET-rate-risen-Understanding-trends-and-drivers-using-administrative-data.pdf
+https: //ilostat.ilo.org/dataviz/getyouth/=https://ilostat.ilo.org/dataviz/getyouth/
+https://www.ippr.org/media-office/neet-analysis-one-in-six-could-be-neet-by-end-ofthe-decade-finds-ippr=https://www.ippr.org/media-office/neet-analysis-one-in-six-could-be-neet-by-end-of-the-decade-finds-ippr
+https://doi. org/10.1086/717932=https://doi.org/10.1086/717932
+https://doi. org/10.1353/eca.2017.0012=https://doi.org/10.1353/eca.2017.0012
+https://doi.org/10 .1186/s13643-016-0394-2=https://doi.org/10.1186/s13643-016-0394-2
+https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/5day-hikikomori-intervention-japan_ec0eadec-en.html=https://www.oecd.org/en/publications/oecd-youth-policy-toolkit_41fab624-en/5-day-hikikomori-intervention-japan_ec0eadec-en.html
+https://www.oecd.org/en/publications/educati on-at-a-glance-2026_b4968bbc-en/full-report/transition-from-education-to-work-where-aretoday-s-youth_57b67a9a.html=https://www.oecd.org/en/publications/education-at-a-glance-2026_b4968bbc-en/full-report/transition-from-education-to-work-where-are-today-s-youth_57b67a9a.html
+https://www.banque-france.fr/en/publications-and-statistics/publications/ generative-ai-first-changes-labour-market-are-affecting-young-people=https://www.banque-france.fr/en/publications-and-statistics/publications/generative-ai-first-changes-labour-market-are-affecting-young-people
+https://doi.or g/10.1257/aer.98.5.1864=https://doi.org/10.1257/aer.98.5.1864
+https://doi.org/10.1371/journal.pone.03062 85=https://doi.org/10.1371/journal.pone.0306285

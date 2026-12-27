@@ -1,0 +1,47 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Table 3's header row, which the PDF prints once more at the top of page 10, above the table's caption, where pdftotext
+# also mixes the running header into it; the page shows it once, in the table:
+Data Studies Version 1.0, December 2026 Groups H1 estimate (95% interval) Reading Table 3. H1 under each=Table 3. H1 under each
+# "within-species" is split between pages 11 and 12, and pdftotext joins the page number to its first half:
+within11 species=within-species
+# Real hyphens at the end of a line, which pdftotext joins up, and words it leaves split at the end of a line or a page:
+metaanalysis;=meta-analysis;
+stimulusdeprived=stimulus-deprived
+enricheddifferent=enriched-different
+SpragueDawley=Sprague-Dawley
+betweengroup=between-group
+languagemodel=language-model
+extract/ coding_decisions.md):=extract/coding_decisions.md):
+responseproduced=response-produced
+metacognitive=meta-cognitive
+173174.=173-174.
+# Addresses the PDF breaks at the end of a line or a page (pdftotext joins up a hyphen there, or adds a space):
+https://digitalcommons.wku.edu/the ses/2106=https://digitalcommons.wku.edu/theses/2106
+https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000023293/3/0 023293.pdf=https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000023293/3/0023293.pdf
+https://doi.org/10.3758/BF03 199257=https://doi.org/10.3758/BF03199257
+https://digitalcommons.wku.edu/t heses/2197=https://digitalcommons.wku.edu/theses/2197
+https://doi. org/10.3758/BF03214048=https://doi.org/10.3758/BF03214048
+https://doi.or g/10.1901/jeab.1976.26-289=https://doi.org/10.1901/jeab.1976.26-289
+https://digitalcommons.wku.edu/t heses/1655=https://digitalcommons.wku.edu/theses/1655
+https://doi.org/10.1 007/s10071-021-01530-3=https://doi.org/10.1007/s10071-021-01530-3
+https://doi.org/10.3390/ani15060 799=https://doi.org/10.3390/ani15060799
+https://doi.org/10.1006/anbe.199 6.0320=https://doi.org/10.1006/anbe.1996.0320
+https://doi.org/10.1037/h004 9174=https://doi.org/10.1037/h0049174
+https://rex.libraries.wsu.edu/esploro/ou tputs/doctoral/Unraveling-the-behavioral-mechanisms-behind-contrafreeloading/99901054 938101842=https://rex.libraries.wsu.edu/esploro/outputs/doctoral/Unraveling-the-behavioral-mechanisms-behind-contrafreeloading/99901054938101842
+https://digitalcommons.wku .edu/theses/2067=https://digitalcommons.wku.edu/theses/2067
+https://doi.org/10.3 758/BF03334238=https://doi.org/10.3758/BF03334238
+https://doi.org/10 .3758/BF03329299=https://doi.org/10.3758/BF03329299
+https://doi.org/10.1007/s10071-0100377-y=https://doi.org/10.1007/s10071-010-0377-y
+https://doi.org/10 .1901/jeab.1975.24-17=https://doi.org/10.1901/jeab.1975.24-17
+https: //doi.org/10.3758/BF03213454=https://doi.org/10.3758/BF03213454
+https://doi.org/10.1038/s41598-02078931-w=https://doi.org/10.1038/s41598-020-78931-w
+https://doi.or g/10.1038/s41598-024-51663-x=https://doi.org/10.1038/s41598-024-51663-x
+https://acad emicworks.cuny.edu/hc_sas_etds/183=https://academicworks.cuny.edu/hc_sas_etds/183
+https://digitalcommons.wku.edu/t heses/2833=https://digitalcommons.wku.edu/theses/2833
+https://academicworks.cuny.edu/h c_sas_etds/602=https://academicworks.cuny.edu/hc_sas_etds/602
+https://doi.org/10.3758/BF 03333384=https://doi.org/10.3758/BF03333384
+https://doi.or g/10.3758/BF03327716=https://doi.org/10.3758/BF03327716
+https://digitalcom mons.iwu.edu/psych_honproj/143=https://digitalcommons.iwu.edu/psych_honproj/143
+https://doi.org/ 10.1111/eth.13442=https://doi.org/10.1111/eth.13442
+https://doi.org/10.1207/s153 27604jaws0604_5=https://doi.org/10.1207/s15327604jaws0604_5

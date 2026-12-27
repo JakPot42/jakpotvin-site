@@ -1,0 +1,33 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# Real hyphens at the end of a line, which pdftotext joins up, and words it leaves split at the end of a line or a page:
+an openweight model=an open-weight model
+sur- vival=survival
+leading openweight models=leading open-weight models
+halfwidth=half-width
+GPT5.5=GPT-5.5
+DeepSeekV3.1-Terminus,=DeepSeek-V3.1-Terminus,
+Ripple65B=Ripple-65B
+(APEXAgents)=(APEX-Agents)
+Exactphrase=Exact-phrase
+openside,=open-side,
+points-tomonths=points-to-months
+notes openweight releases=notes open-weight releases
+HumanCentered=Human-Centered
+# Addresses the PDF breaks at the end of a line or a page (pdftotext joins up a hyphen there, or adds a space):
+https://doi.org/10.59324/e jaset.2026.4%285%29.04=https://doi.org/10.59324/ejaset.2026.4%285%29.04
+https://epoch.ai/data/eci-documentation/chan gelog=https://epoch.ai/data/eci-documentation/changelog
+https://www. micheljohannsen.com/blog/half-life-of-frontier-models=https://www.micheljohannsen.com/blog/half-life-of-frontier-models
+https://amcompute.com/insights/how-far-open-weight-modelstrail-the-frontier=https://amcompute.com/insights/how-far-open-weight-models-trail-the-frontier
+https://epoch.ai/publications/ecibayesian-methodology=https://epoch.ai/publications/eci-bayesian-methodology
+https://epoch.ai/data-insights/open-weights-vsclosed-weights-models=https://epoch.ai/data-insights/open-weights-vs-closed-weights-models
+https://epoch.ai/data-insights/open-closedcyber-eci-gap=https://epoch.ai/data-insights/open-closed-cyber-eci-gap
+https://cdn.openai.com/gpt-5-systemcard.pdf=https://cdn.openai.com/gpt-5-system-card.pdf
+https://deploymentsafety.openai.com/gpt5-5=https://deploymentsafety.openai.com/gpt-5-5
+https: //arxiv.org/abs/2505.05115=https://arxiv.org/abs/2505.05115
+https: //arxiv.org/abs/2606.19890=https://arxiv.org/abs/2606.19890
+https: //sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models=https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models
+https://epoch.ai/data-insigh ts/consumer-gpu-model-gap=https://epoch.ai/data-insights/consumer-gpu-model-gap
+https://www.aisi.gov.uk/work/how-far-behind-the-frontier-areleading-open-weight-models-on-cyber=https://www.aisi.gov.uk/work/how-far-behind-the-frontier-are-leading-open-weight-models-on-cyber
+https://www.aisi.gov.uk/work/kimi-k3-1-pro-performscomparably-to-claude-mythos-5-on-our-new-cyber-ranges=https://www.aisi.gov.uk/work/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges
+https://epoch.ai/data-insights/laptopopen-models-eci-gap=https://epoch.ai/data-insights/laptop-open-models-eci-gap
