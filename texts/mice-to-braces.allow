@@ -1,0 +1,29 @@
+# Differences meant between this text's PDF (as pdftotext reads it) and its web page, for tools/check_text.py.
+# OLD=NEW: the PDF text says OLD, the page says NEW. "order: <start of a paragraph>": pdftotext reads it out of order.
+# The table of BRACES's six items runs onto page 4 and the table of security effects onto page 6. Each repeats its header
+# there, and pdftotext reads that repeat across the columns, in among the first cells, so the check does not drop it as a
+# repeat; these lines drop it:
+Precursor in MICE or the case data Why it stays or grows in abundance Item What it covers Access Residual=Access Residual
+What abundance removes What stays scarce or contested Meaning and radicalization=Meaning and radicalization
+Grievance (domestic) Area Evidence anchor Status Work as a source=Grievance (domestic) Work as a source
+# Real hyphens that fall at the end of a line in the PDF, which pdftotext joins up:
+wellbeing=well-being
+lowertrust=lower-trust
+# Addresses the PDF breaks at the end of a line or a page (pdftotext joins up a hyphen at a line end, or adds a space):
+https://www.cia.gov/resources/ csi/studies-in-intelligence/volume-57-no-1/an-alternative-framework-for-agent-recruitmentfrom-mice-to-rascls=https://www.cia.gov/resources/csi/studies-in-intelligence/volume-57-no-1/an-alternative-framework-for-agent-recruitment-from-mice-to-rascls
+https://amp.cnn.com/ cnn/2016/07/06/us/declassified-ana-montes-american-spy-profile=https://amp.cnn.com/cnn/2016/07/06/us/declassified-ana-montes-american-spy-profile
+https://www.commonsensemedia.org/research/talktrust-and-trade-offs-how-and-why-teens-use-ai-companions=https://www.commonsensemedia.org/research/talk-trust-and-trade-offs-how-and-why-teens-use-ai-companions
+https://www.foi.se/rest-api/report/FOI-R--5866-- SE=https://www.foi.se/rest-api/report/FOI-R--5866--SE
+https://www.sciencenorway.no/russia-security-society/how-spies-are-recruited-ineurope-they-appeal-to-the-ego-says-researcher/2622660=https://www.sciencenorway.no/russia-security-society/how-spies-are-recruited-in-europe-they-appeal-to-the-ego-says-researcher/2622660
+https://ww w.fbi.gov/history/famous-cases/aldrich-ames=https://www.fbi.gov/history/famous-cases/aldrich-ames
+https://irp.fas.or g/eprint/spectrum.pdf=https://irp.fas.org/eprint/spectrum.pdf
+https://doi.org/10.1080/02684527.2023. 2254020=https://doi.org/10.1080/02684527.2023.2254020
+https://doi.org/10.1 073/pnas.2016976118=https://doi.org/10.1073/pnas.2016976118
+https: //doi.org/10.1073/pnas.2208661120=https://doi.org/10.1073/pnas.2208661120
+https://www.cia.gov/resources/csi/static/Article-Espionage-inOur-AI-Future-Studies-70-1-Mar2026.pdf=https://www.cia.gov/resources/csi/static/Article-Espionage-in-Our-AI-Future-Studies-70-1-Mar2026.pdf
+https://doi.org/10.1016/S01672681(98)00089-4=https://doi.org/10.1016/S0167-2681(98)00089-4
+https://www.scsp.ai/wp-content/uploads/2025/0 9/SCSP_The-Digital-Case-Officer_-Reimagining-Espionage-with-Artificial-Intelligence.pdf=https://www.scsp.ai/wp-content/uploads/2025/09/SCSP_The-Digital-Case-Officer_-Reimagining-Espionage-with-Artificial-Intelligence.pdf
+https://www.oreilly.com/library/view/honeypots-tracking-hackers/0321108957 /0321108957_ch02lev1sec4.html=https://www.oreilly.com/library/view/honeypots-tracking-hackers/0321108957/0321108957_ch02lev1sec4.html
+https://www.justice.gov/usao-ma/pr/former-air-national-guardsmansentenced-15-years-prison-unlawfully-disclosing-classified=https://www.justice.gov/usao-ma/pr/former-air-national-guardsman-sentenced-15-years-prison-unlawfully-disclosing-classified
+https://irp.fas.or g/congress/1994_rpt/ssci_ames.htm=https://irp.fas.org/congress/1994_rpt/ssci_ames.htm
+https://doi.org/10.1016/B978-0-12-420054-8.0000 2-4=https://doi.org/10.1016/B978-0-12-420054-8.00002-4
